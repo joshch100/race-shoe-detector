@@ -41,6 +41,9 @@ trusting any number.
 | `shoedet.crops` | tested | Cuts shoe crops from a Label Studio export, for brand labeling |
 | `shoedet.split` | tested | Splits a COCO export into train/valid/test by time block (RF-DETR layout) |
 | `shoedet.classify.vote` | tested | Turns many per-crop guesses on one runner into one brand or "Unclear" |
+| `shoedet.predict` | tested | Photo, folder or video in; shoes, brands and annotated copies out. Video shoes are tracked and brand-voted per track |
+| `shoedet.models` | tested | Swappable model backends behind one interface; only the `synthetic` toy backend so far |
+| `shoedet.track` | tested | Simple constant-velocity tracker that follows each shoe across video frames |
 | `shoedet.report` | tested | Joins runner brands to official results by bib; top brands by overall, gender, age group, finish-time band |
 | `shoedet.prelabel` | not run | Grounding DINO draft boxes as Label Studio predictions |
 | `shoedet.detect` | not run | RF-DETR fine-tuning and prediction |
@@ -53,7 +56,7 @@ cd shoe-detector
 python3 -m venv .venv && source .venv/bin/activate   # Python 3.10 or newer
 pip install -r requirements.txt
 pip install -e .
-pytest -q                                            # 13 tests, synthetic data only
+pytest -q                                            # 20 tests, synthetic data only
 ```
 
 Intel Macs: recent OpenCV has no prebuilt wheel there, and pip will try to compile it
@@ -71,6 +74,27 @@ wheels (2.2.2 is the last). Apple silicon Macs run it through the MPS backend.
 On Intel, run `prelabel` and `detect` on Colab or Kaggle, and copy the checkpoint
 back into `weights/`. Label Studio doesn't need PyTorch, so on Intel install it on
 its own with `pip install label-studio` and run it locally.
+
+## Detect shoes in a photo or video
+
+```bash
+python -m shoedet.predict race_photo.jpg results/            # one photo
+python -m shoedet.predict photos/ results/                   # a folder
+python -m shoedet.predict finish_line.mp4 results/ --fps 10  # a video
+```
+
+```python
+from shoedet import ShoeDetector
+det = ShoeDetector.load("synthetic")     # backend name; see shoedet/models.py
+for shoe in det.predict("race_photo.jpg"):
+    print(shoe.brand, shoe.confidence, shoe.box)
+```
+
+Output: `shoes.csv` and `shoes.json` (box, brand, confidence; for video also the
+track and its time span), plus annotated copies. Models are swappable backends
+(`--backend`), so each one can be benchmarked on the same test set. Today only the
+`synthetic` toy backend exists, for the test clip; `zeroshot` (Grounding DINO +
+CLIP/SigLIP) and `trained` (RF-DETR + fine-tuned classifier) come next.
 
 ## Workflow
 

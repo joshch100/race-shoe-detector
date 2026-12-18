@@ -14,8 +14,10 @@ import csv
 import re
 from dataclasses import dataclass
 from pathlib import Path
+from typing import Iterator
 
 import cv2
+import numpy as np
 
 FRAME_NAME = re.compile(r"_t(\d+\.\d+)\.jpg$")
 
@@ -37,27 +39,22 @@ def time_from_name(name: str) -> float:
     return float(match.group(1))
 
 
-def extract_frames(
+def iter_frames(
     video: str | Path,
-    out_dir: str | Path,
     fps: float = 5.0,
     start_s: float = 0.0,
     end_s: float | None = None,
-    jpeg_quality: int = 95,
-) -> list[Frame]:
-    """Save one frame every 1/fps seconds between start_s and end_s.
+) -> Iterator[tuple[float, np.ndarray]]:
+    """Yield (time_s, BGR image) once every 1/fps seconds between start_s and end_s.
 
     Reads the video in order rather than seeking, which is slower but exact
     for the variable frame rates that streamed video often has.
     """
     if fps <= 0:
         raise ValueError("fps must be positive")
-    video, out_dir = Path(video), Path(out_dir)
     cap = cv2.VideoCapture(str(video))
     if not cap.isOpened():
         raise FileNotFoundError(f"can't open video: {video}")
-    out_dir.mkdir(parents=True, exist_ok=True)
-
     if start_s > 0:
         cap.set(cv2.CAP_PROP_POS_MSEC, start_s * 1000.0)
 
@@ -65,7 +62,6 @@ def extract_frames(
     native_fps = cap.get(cv2.CAP_PROP_FPS) or 30.0
     tol = 0.5 / native_fps  # half a source frame, so 30 fps sampled at 5 fps keeps every 6th frame
     next_t = start_s
-    frames: list[Frame] = []
     try:
         while True:
             ok, img = cap.read()
@@ -76,14 +72,30 @@ def extract_frames(
                 break
             if t < next_t - tol:
                 continue
-            path = out_dir / frame_name(video.stem, t)
-            cv2.imwrite(str(path), img, [cv2.IMWRITE_JPEG_QUALITY, jpeg_quality])
-            frames.append(Frame(path, t))
+            yield t, img
             next_t += step
             while next_t <= t:  # skip ahead if the source dropped frames
                 next_t += step
     finally:
         cap.release()
+
+
+def extract_frames(
+    video: str | Path,
+    out_dir: str | Path,
+    fps: float = 5.0,
+    start_s: float = 0.0,
+    end_s: float | None = None,
+    jpeg_quality: int = 95,
+) -> list[Frame]:
+    """Save one frame every 1/fps seconds between start_s and end_s (see iter_frames)."""
+    video, out_dir = Path(video), Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    frames: list[Frame] = []
+    for t, img in iter_frames(video, fps, start_s, end_s):
+        path = out_dir / frame_name(video.stem, t)
+        cv2.imwrite(str(path), img, [cv2.IMWRITE_JPEG_QUALITY, jpeg_quality])
+        frames.append(Frame(path, t))
 
     with open(out_dir / "manifest.csv", "a", newline="") as f:
         writer = csv.writer(f)
