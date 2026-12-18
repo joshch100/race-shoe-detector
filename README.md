@@ -29,14 +29,21 @@ pip install -e .
 pytest -q                                            # 8 tests on a 3-second synthetic clip
 ```
 
-For the model stack (Grounding DINO, RF-DETR, Label Studio):
+Intel Macs: recent OpenCV has no prebuilt wheel there, and pip will try to compile it
+from source (very slow). Add `--only-binary :all:` to the two `pip install` lines above.
+
+For the model stack (Grounding DINO, RF-DETR, Label Studio), use a free Colab or
+Kaggle GPU:
 
 ```bash
 pip install -r requirements-ml.txt
 ```
 
-PyTorch uses the Apple silicon GPU through MPS. Detector training is better on a
-free Colab or Kaggle GPU; copy the checkpoint back into `weights/`.
+This does not install on Intel Macs: PyTorch 2.3 and newer ship no Intel macOS
+wheels (2.2.2 is the last). Apple silicon Macs run it through the MPS backend.
+On Intel, run `prelabel` and `detect` on Colab or Kaggle, and copy the checkpoint
+back into `weights/`. Label Studio doesn't need PyTorch, so on Intel install it on
+its own with `pip install label-studio` and run it locally.
 
 ## Workflow
 
