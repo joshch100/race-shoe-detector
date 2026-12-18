@@ -13,7 +13,7 @@ stays under `data/`, which is gitignored.
 
 The exceptions are `02_cim_results_eda.ipynb` and `03_catalog_and_photos_eda.ipynb`,
 committed with their outputs so they can be read on GitHub (the results file and
-the photos aren't in the repo). Its outputs were
+the photos aren't in the repo). Their outputs were
 checked before committing: aggregates only, groups under 10 shown as "<10", no
 single-runner figures. Re-check by hand before committing any new outputs.
 
