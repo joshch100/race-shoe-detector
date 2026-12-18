@@ -30,6 +30,7 @@ import numpy as np
 
 from .boxes import Box
 from .classify import UNCLEAR
+from .catalog import canonical_model
 from .models import FINDERS, NAMERS, Naming, load_finder, load_namer, name_shoes
 
 IOU_THRESHOLDS = [0.5 + 0.05 * i for i in range(10)]
@@ -285,9 +286,10 @@ def run_namer(name: str, namer, crops_labels, n_unclear: int, n_boot: int = 1000
         namings += name_shoes(namer, crops[i : i + batch])
         elapsed += time.perf_counter() - t0
     truth = [b for _, b, _ in crops_labels]
-    truth_models = [m for _, _, m in crops_labels]
     pred = [n.brand for n in namings]
-    pred_models = [n.model for n in namings]
+    # Compare models by catalog name, so "VF3" and "Vaporfly 3" count as the same shoe.
+    truth_models = [canonical_model(b, m) for _, b, m in crops_labels]
+    pred_models = [canonical_model(b, n.model) for b, n in zip(pred, namings)]
     scores = naming_scores(truth, pred, truth_models, pred_models)
     top1_ci = bootstrap(lambda idx: float(np.mean([truth[i] == pred[i] for i in idx])), len(truth), n_boot)
     f1_ci = bootstrap(lambda idx: macro_f1([truth[i] for i in idx], [pred[i] for i in idx]), len(truth), n_boot)

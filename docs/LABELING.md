@@ -17,7 +17,7 @@ live in [`configs/cim2026_windows.json`](../configs/cim2026_windows.json).
 | Window | Clock | Gun time | Finishers | Why |
 | --- | --- | --- | --- | --- |
 | `w1_elite` | 09:08:00 to 09:13:00 | 2:08 to 2:13 | 29 | lead men; few runners, clean views, the easy case |
-| `w2_sub3` | 09:54:00 to 09:59:00 | 2:54 to 2:59 | 258 | the sub-3:00 rush; fast and dense |
+| `w2_sub3` | 09:54:00 to 09:59:00 | 2:54 to 2:59 | 287 | the sub-3:00 rush; fast and dense |
 | `w3_peak` | 11:03:00 to 11:08:00 | 4:03 to 4:08 | 346 | densest 5 minutes of the 3:30 to 4:30 band; most occlusion |
 | `w4_late` | 12:15:00 to 12:20:00 | 5:15 to 5:20 | 107 | later finishers; walking, mixed gear |
 
@@ -81,7 +81,8 @@ label-studio start        # http://localhost:8080
 - Export as JSON when done.
 
 **Project 2, "CIM shoe brands"** (config: `labeling/brand_crops.xml`)
-- Make crops: `python -m shoedet.crops <project 1 export> data/frames/cim2026_test data/crops/cim2026_test`.
+- Make crops: `python -m shoedet.crops <project 1 export> data/frames/cim2026_test data/crops/cim2026_test --min-size 12`
+  (12 matches the ignore rule below, so every scored box gets a crop).
 - Source storage: Local files, `data/crops/cim2026_test`. Export as JSON.
 
 ## 5. Label schema and rules
@@ -91,14 +92,18 @@ label-studio start        # http://localhost:8080
 | box | project 1 | rectangle `shoe` | one per visible shoe, tight to the shoe incl. the sole; both feet are two boxes |
 | partly hidden | project 1, per box | flag | a leg, another runner or a barrier covers part of it; still scored |
 | too blurry | project 1, per box | flag | it's a shoe but nothing more can be seen; becomes `ignore` in the test set |
-| brand | project 2 | `configs/brands.txt` (Nike, Adidas, Asics, Hoka, Saucony, Brooks, New Balance, On, Other, Unclear) | only what you can see: logo, sole pattern or distinctive design. "Other" = a readable brand not in the list. When in doubt, Unclear |
-| model | project 2, optional | free text, e.g. "Vaporfly 3" | only when you're sure; leave empty otherwise |
+| brand | project 2 | `configs/brands.txt` (Nike, Adidas, Asics, Hoka, Saucony, Brooks, New Balance, On, Puma, Mizuno, Skechers, Altra, Other, Unclear; hotkeys 1-9, q-r, 0) | only what you can see: logo, sole pattern or distinctive design. "Other" = a readable brand not in the list. When in doubt, Unclear |
+| model | project 2, optional | name from [`configs/shoe_models.json`](../configs/shoe_models.json), e.g. "Vaporfly 3" | only when you're sure; leave empty otherwise. Aliases ("VF3") are mapped to the catalog name |
 
 Also `ignore` automatically: boxes whose short side is under 12 pixels.
 
 **Consistency check:** a week after labeling, relabel a random 50 crops without
 looking at the first answers. Brand agreement under about 90% means the rules
 above need tightening before the numbers are trusted.
+
+**Bibs:** finish times alone rarely identify a runner in the busy windows (see
+[DECISIONS.md](DECISIONS.md) section 3), so a later pass may add the bib number
+where it's readable. Not needed for the test set.
 
 **Privacy:** frames, crops and labels stay in `data/` (gitignored). Results are
 published as aggregates only, and no frame goes into the repo unless SRA agrees.
@@ -108,5 +113,6 @@ published as aggregates only, and no frame goes into the repo unless SRA agrees.
 1. Measure `video_start_clock` and sanity-check the four windows on screen.
 2. `shoedet.sample` the windows (and the Championship video).
 3. Feasibility look: shoe size in pixels and how many brands a person can read.
-4. Label projects 1 and 2, then build `testset.json` from the two exports
-   (a small converter still to be written, once real exports exist).
+4. Label projects 1 and 2, then build `testset.json` from the two exports with
+   `python -m shoedet.testset` (tested on hand-built exports; check it on the
+   first real one).

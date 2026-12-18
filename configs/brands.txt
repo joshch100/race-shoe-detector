@@ -6,5 +6,9 @@ Saucony
 Brooks
 New Balance
 On
+Puma
+Mizuno
+Skechers
+Altra
 Other
 Unclear

@@ -35,10 +35,17 @@ def resolve_image(ref: str, images_dir: Path) -> Path:
     if direct.exists():
         return direct
     # Label Studio uploads prefix names with a hash, like 1a2b3c4d-clip_t0001.200.jpg
-    if "-" in name:
-        stripped = images_dir / name.split("-", 1)[1]
-        if stripped.exists():
-            return stripped
+    candidates = [name] + ([name.split("-", 1)[1]] if "-" in name else [])
+    for n in candidates:
+        if (images_dir / n).exists():
+            return images_dir / n
+    # Frames sampled by shoedet.sample sit in one subfolder per window.
+    for n in candidates:
+        found = sorted(images_dir.rglob(n))
+        if len(found) == 1:
+            return found[0]
+        if len(found) > 1:
+            raise ValueError(f"{n} matches several files under {images_dir}: {found[:3]}")
     raise FileNotFoundError(f"{name} not found in {images_dir}")
 
 

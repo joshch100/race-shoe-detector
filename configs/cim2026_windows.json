@@ -7,7 +7,7 @@
   "note": "Clock = time of day at the finish (race start 07:00:00). Set video_start_clock (the clock time at 0:00 of the video file) once the file arrives, or pass --video-start-clock. Finisher counts are from the official results, 5-minute totals.",
   "windows": [
     {"name": "w1_elite", "start": "09:08:00", "end": "09:13:00", "finishers": 29, "why": "lead men, few runners, clean views"},
-    {"name": "w2_sub3", "start": "09:54:00", "end": "09:59:00", "finishers": 258, "why": "sub-3:00 rush, fast and dense"},
+    {"name": "w2_sub3", "start": "09:54:00", "end": "09:59:00", "finishers": 287, "why": "sub-3:00 rush, fast and dense"},
     {"name": "w3_peak", "start": "11:03:00", "end": "11:08:00", "finishers": 346, "why": "densest 5 minutes of the 3:30 to 4:30 band, heavy occlusion"},
     {"name": "w4_late", "start": "12:15:00", "end": "12:20:00", "finishers": 107, "why": "later finishers, walking and mixed gear"}
   ]

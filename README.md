@@ -47,6 +47,10 @@ trusting any number.
 | `shoedet.track` | tested | Simple constant-velocity tracker that follows each shoe across video frames |
 | `shoedet.benchmark` | tested on synthetic data | Scores detectors and brand namers on a held-out labeled test set: mAP, brand/model top-1, macro F1, cost and speed, with 95% intervals. Plan: [docs/BENCHMARK.md](docs/BENCHMARK.md) |
 | `shoedet.adapters` | not run on real models | RF-DETR, Grounding DINO, OWLv2, YOLO (AGPL, benchmark-only extra), Claude, GPT, Gemini |
+| `shoedet.results` | tested | Turns an official results file (.xlsx or .csv) into results.csv with age groups |
+| `shoedet.link` | tested on synthetic data | Links shoe tracks to runners by finish time, and measures how often a time names one runner |
+| `shoedet.testset` | tested on hand-built exports | Builds the benchmark's testset.json from the two Label Studio exports |
+| `shoedet.catalog` | tested | Brand list and shoe-model catalog (configs/shoe_models.json) with aliases |
 | `shoedet.report` | tested | Joins runner brands to official results by bib; top brands by overall, gender, age group, finish-time band |
 | `shoedet.prelabel` | not run | Grounding DINO draft boxes as Label Studio predictions |
 | `shoedet.detect` | not run | RF-DETR fine-tuning and prediction |
@@ -59,7 +63,7 @@ cd shoe-detector
 python3 -m venv .venv && source .venv/bin/activate   # Python 3.10 or newer
 pip install -r requirements.txt
 pip install -e .
-pytest -q                                            # 48 tests, synthetic data only
+pytest -q                                            # 67 tests, synthetic data only
 ```
 
 Intel Macs: recent OpenCV has no prebuilt wheel there, and pip will try to compile it
@@ -111,7 +115,9 @@ python -m shoedet.benchmark data/testsets/synthetic/testset.json \
 Optional extras: `.[ml]` for the local models, `.[frontier]` for Claude, GPT and
 Gemini (paid; they only run with `--allow-paid`), and `.[yolo-bench]` for
 Ultralytics YOLO, which is AGPL-3.0 and used as a benchmark reference only.
-See [docs/BENCHMARK.md](docs/BENCHMARK.md) for the test-set rules and metrics.
+See [docs/BENCHMARK.md](docs/BENCHMARK.md) for the test-set rules and metrics,
+[docs/LABELING.md](docs/LABELING.md) for the CIM labeling plan, and
+[docs/DECISIONS.md](docs/DECISIONS.md) for the rules we committed to before seeing results.
 
 ## Workflow
 
@@ -148,7 +154,8 @@ python -m shoedet.extract data/raw/synthetic.mp4 data/frames --fps 5
 ## Layout
 
 ```
-configs/brands.txt        brand list (keep in step with labeling/brand_crops.xml)
+configs/brands.txt        brand list (a test keeps it in step with labeling/brand_crops.xml)
+configs/shoe_models.json  shoe models per brand, with aliases (a starting list: check before labeling)
 labeling/                 Label Studio configs for shoe boxes and brand crops
 src/shoedet/              pipeline modules, one per stage (report.py = results join and stats)
 notebooks/                exploration only; imports from the package

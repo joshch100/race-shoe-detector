@@ -15,9 +15,14 @@
     <Choice value="Brooks" hotkey="6"/>
     <Choice value="New Balance" hotkey="7"/>
     <Choice value="On" hotkey="8"/>
+    <Choice value="Puma" hotkey="q"/>
+    <Choice value="Mizuno" hotkey="w"/>
+    <Choice value="Skechers" hotkey="e"/>
+    <Choice value="Altra" hotkey="r"/>
     <Choice value="Other" hotkey="9"/>
     <Choice value="Unclear" hotkey="0"/>
   </Choices>
-  <!-- Optional: the shoe model, only when you're sure (e.g. "Vaporfly 3"). -->
+  <!-- Optional: the shoe model, only when you're sure, spelled as in configs/shoe_models.json
+       (e.g. "Vaporfly 3"). Aliases are mapped to that name when the test set is built. -->
   <TextArea name="model" toName="image" placeholder="Model, if sure (optional)" maxSubmissions="1" editable="true" rows="1"/>
 </View>

@@ -11,6 +11,7 @@ dependencies = ["numpy>=1.26", "opencv-python-headless>=4.9", "pillow>=10.0"]
 ml = ["torch>=2.3", "transformers>=4.45", "rfdetr>=1.2"]
 dev = ["pytest>=8.0"]
 notebooks = ["jupyterlab>=4.0"]
+xlsx = ["openpyxl>=3.1"]
 frontier = ["anthropic>=1.0", "openai>=1.0", "google-genai>=1.0"]
 # AGPL-3.0: benchmark reference only. Never add to the core dependencies or the ml extra.
 yolo-bench = ["ultralytics>=8.3"]
