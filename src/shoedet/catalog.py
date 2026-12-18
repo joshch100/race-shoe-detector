@@ -54,3 +54,27 @@ def category(brand: str, model: str, path: str | Path = MODELS_FILE) -> str | No
         if m["name"] == model:
             return m.get("category")
     return None
+
+
+def features(brand: str, model: str, path: str | Path = MODELS_FILE) -> dict | None:
+    """The catalog entry for a model (category, plate, looks, colorways, sources), or None."""
+    for m in load_catalog(path).get(brand, []):
+        if m["name"] == model:
+            return m
+    return None
+
+
+def describe(brand: str, model: str, path: str | Path = MODELS_FILE) -> str:
+    """One short paragraph on how to recognise a model, for prompts and reference lookups."""
+    m = features(brand, model, path)
+    if m is None:
+        return f"{brand} {model}: not in the catalog."
+    shown = m.get("brand", brand)
+    parts = [f"{shown} {model} ({m['category']}" + (f", {m['release_year']}" if m.get("release_year") else "") + ")"]
+    looks = m.get("looks") or {}
+    for key, label in (("distinctive", "Tells"), ("sole", "Sole"), ("heel", "Heel"), ("logo", "Logo")):
+        if looks.get(key):
+            parts.append(f"{label}: {looks[key]}.")
+    if m.get("colorways"):
+        parts.append("Colorways: " + "; ".join(m["colorways"]) + ".")
+    return " ".join(parts)

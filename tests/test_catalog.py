@@ -29,12 +29,26 @@ def test_labeling_config_matches_brand_list():
 
 def test_catalog_brands_are_in_the_list_and_names_unique():
     cat = load_catalog()
-    assert set(cat) <= set(BRANDS) - {"Other", UNCLEAR}
+    assert set(cat) <= set(BRANDS) - {UNCLEAR}  # "Other" holds models of brands not in the list
     for brand, models in cat.items():
         names = [m["name"] for m in models]
         assert len(names) == len(set(names)), brand
         for m in models:
             assert m["category"] in {"super", "plated", "trainer"}
+            assert brand != "Other" or m.get("brand"), m["name"]  # real brand kept for Other
+            if "looks" in m:  # researched entries always cite sources
+                assert m["sources"] and all(u.startswith("http") for u in m["sources"]), m["name"]
+                assert m.get("plate") in {"carbon", "other", "none", None}
+
+
+def test_describe_for_prompts():
+    from shoedet.catalog import describe, features
+
+    text = describe("Nike", "Vaporfly 3")
+    assert text.startswith("Nike Vaporfly 3 (super, 2023)") and "Tells:" in text and "Colorways:" in text
+    assert "not in the catalog" in describe("Nike", "Air Max 90")
+    assert features("Other", "Aero Glide 4")["brand"] == "Salomon"
+    assert canonical_model("Other", "aero glide 4") == "Aero Glide 4"
 
 
 def test_canonical_model():

@@ -1,5 +1,5 @@
 {
-  "_note": "Racing and fast-training shoes likely at a 2025-2026 marathon finish, one canonical name per model, with aliases people write. A starting list from memory (up to mid-2026): check names and add new releases before labeling. Labelers type the canonical name; aliases are mapped to it when the test set is built. category: super = carbon-plated racer, plated = plated trainer/racer, trainer = daily or tempo shoe.",
+  "_note": "Racing and fast-training shoes likely at a 2025-2026 marathon finish, one canonical name per model, with aliases people write. A starting list from memory (up to mid-2026): check names and add new releases before labeling. Labelers type the canonical name; aliases are mapped to it when the test set is built. category: super = carbon-plated racer, plated = plated trainer/racer, trainer = daily or tempo shoe. Features (release_year, plate, looks, colorways) come from web research with sources per model, merged by scripts/merge_catalog_features.py; blank means not verified.",
   "Nike": [
     {
       "name": "Vaporfly 3",
@@ -7,14 +7,49 @@
         "Vaporfly Next% 3",
         "VF3"
       ],
-      "category": "super"
+      "category": "super",
+      "release_year": 2023,
+      "plate": "carbon",
+      "looks": {
+        "heel": "Tall narrow heel with angular stepped bevel and padded Achilles roll",
+        "sole": "Blocky thick ZoomX wedge with lateral triangular cutouts and arch window to plate; thin forefoot rubber with mini-lugs and large swoosh-shaped cutout underneath",
+        "logo": "Oversized swoosh across lateral midfoot dropping toward midsole; ZoomX text on heel midsole",
+        "distinctive": "Angular faceted midsole and side cutouts separate it from smoother Vaporfly 2 and lower Vaporfly 4; no forefoot Air Zoom pods unlike Alphafly 3"
+      },
+      "colorways": [
+        "Prototype white/black",
+        "Volt"
+      ],
+      "sources": [
+        "https://about.nike.com/en/newsroom/releases/nike-vaporfly-3-official-images",
+        "https://runrepeat.com/nike-zoom-x-vaporfly-next-3",
+        "https://www.coachweb.com/gear/running-shoes/nike-vaporfly-3-review"
+      ]
     },
     {
       "name": "Vaporfly 4",
       "aliases": [
         "VF4"
       ],
-      "category": "super"
+      "category": "super",
+      "release_year": 2025,
+      "plate": "carbon",
+      "looks": {
+        "heel": "Lower narrow heel with swept-back spoiler-like rear point",
+        "sole": "Slimmer sculpted ZoomX stack than Vaporfly 3 with visible layered seam following plate angle; full forefoot rubber and two small heel rubber pads",
+        "logo": "Oversized painted swoosh across midfoot extending low toward midsole",
+        "distinctive": "Noticeably lower 35mm heel and sleeker engineered-mesh upper than Vaporfly 3; much thicker and taller than Streakfly 2 and lacks Alphafly Air Zoom pods"
+      },
+      "colorways": [
+        "Proto Sail/Total Orange/Black",
+        "Bright Crimson/Lime Blast/Mint Foam",
+        "White/Gridiron/Obsidian Mist"
+      ],
+      "sources": [
+        "https://believeintherun.com/articles/nike-vaporfly-4-first-look/",
+        "https://www.nike.com/a/nike-vaporfly4-streakfly2-release-info",
+        "https://www.soleretriever.com/sneaker-release-dates/nike/other/nike-vaporfly-4-proto-sail-black-hf6413-100"
+      ]
     },
     {
       "name": "Alphafly 3",
@@ -22,45 +57,167 @@
         "Alphafly Next% 3",
         "AF3"
       ],
-      "category": "super"
+      "category": "super",
+      "release_year": 2024,
+      "plate": "carbon",
+      "looks": {
+        "heel": "Tall broad bevelled heel flowing into continuous rocker; lofted heel collar pods",
+        "sole": "Very thick continuous ZoomX bottom with no heel-forefoot gap; two visible forefoot Air Zoom units and central underside cutout showing plate",
+        "logo": "Oversized swoosh sweeping across midfoot toward forefoot and down to midsole",
+        "distinctive": "Twin forefoot Air Zoom pods plus continuous midsole distinguish it from Vaporfly models and from Alphafly 1/2 which had a large midfoot separation"
+      },
+      "colorways": [
+        "Prototype White/Black/Total Orange",
+        "Volt/Dusty Cactus/Total Orange/Concord"
+      ],
+      "sources": [
+        "https://believeintherun.com/shoe-reviews/nike-alphafly-3-review/",
+        "https://www.coachweb.com/gear/running-shoes/nike-alphafly-3-review",
+        "https://www.tomsguide.com/wellness/running/i-ran-80-miles-in-the-nike-alphafly-3-and-nikes-record-breaking-racing-shoe-didnt-disappoint"
+      ]
     },
     {
       "name": "Streakfly 2",
       "aliases": [],
-      "category": "plated"
+      "category": "super",
+      "release_year": 2025,
+      "plate": "carbon",
+      "looks": {
+        "heel": "Very low narrow spike-like heel split by central groove with two tiny rubber pods",
+        "sole": "Thin low ZoomX slab on narrow waist with large central channel exposing plate; aggressive squared forefoot lugs and minimal rubber elsewhere",
+        "logo": "Large swoosh across lateral midfoot over low upper/midsole junction",
+        "distinctive": "Lowest and narrowest Nike carbon racer here; track-spike silhouette and huge underside cutout separate it from Vaporfly 4; carbon plate distinguishes it from original Streakfly"
+      },
+      "colorways": [
+        "Proto white/black/orange"
+      ],
+      "sources": [
+        "https://believeintherun.com/shoe-reviews/nike-streakfly-2-review/",
+        "https://runrepeat.com/nike-streakfly-2",
+        "https://www.doctorsofrunning.com/nike-streakfly-2-review-2025/?m=0"
+      ]
     },
     {
       "name": "Zoom Fly 6",
       "aliases": [
         "Zoomfly 6"
       ],
-      "category": "plated"
+      "category": "plated",
+      "release_year": 2024,
+      "plate": "carbon",
+      "looks": {
+        "heel": "Tall sculpted heel with pointed rear spoiler flare and padded trainer collar",
+        "sole": "High dual-layer wedge with visible foam seam and lateral sculpting; central outsole window shows plate between forefoot waffle rubber and heel pods",
+        "logo": "Large lateral midfoot swoosh; ZoomX lettering on rear midsole",
+        "distinctive": "Trainer-like padded woven upper and dual-foam high stack separate it from Vaporfly/Alphafly racers; sleeker and lighter-looking than Zoom Fly 5"
+      },
+      "colorways": [
+        "White/Black/Vivid Grape/Hyper Pink",
+        "Black/Light Smoke Grey/White"
+      ],
+      "sources": [
+        "https://runrepeat.com/nike-zoom-fly-6",
+        "https://www.nike.com/a/nike-zoom-fly-6-release",
+        "https://www.tomsguide.com/wellness/running/nike-zoom-fly-6-review"
+      ]
     },
     {
       "name": "Pegasus Plus",
       "aliases": [
         "Peg Plus"
       ],
-      "category": "trainer"
+      "category": "trainer",
+      "release_year": 2024,
+      "plate": "none",
+      "looks": {
+        "heel": "Tapered chopped heel resembling Vaporfly 3 but with padded collar and heel counter",
+        "sole": "Single-piece ZoomX wedge lower than racers with broad rubber coverage and open midfoot section underneath",
+        "logo": "Lateral midfoot swoosh plus ZoomX lettering on midsole; small swoosh may appear on tongue stripe",
+        "distinctive": "Central racing stripe running from tongue over toe to outsole is the key mark; Flyknit upper and no plate or Air Zoom pods separate it from Pegasus 41/42 and Zoom Fly 6"
+      },
+      "colorways": [
+        "Barely Grey/Hot Punch",
+        "Black/Pure Platinum",
+        "White/Sail",
+        "Black/Hyper Crimson"
+      ],
+      "sources": [
+        "https://believeintherun.com/shoe-reviews/nike-pegasus-plus-review/",
+        "https://weartesters.com/nike-pegasus-plus-performance-review/",
+        "https://www.soleretriever.com/news/articles/nike-pegasus-plus-debut-release-date-august-2024"
+      ]
     },
     {
       "name": "Pegasus 41",
       "aliases": [
         "Peg 41"
       ],
-      "category": "trainer"
+      "category": "trainer",
+      "release_year": 2024,
+      "plate": "none",
+      "looks": {
+        "heel": "Conventional wide padded heel with moderate bevel and plush collar",
+        "sole": "Moderate ReactX wedge with classic full waffle rubber outsole; hidden heel and forefoot Air Zoom units",
+        "logo": "Medium swoosh on lateral and medial sidewalls at midfoot",
+        "distinctive": "Traditional trainer proportions and full waffle sole separate it from ZoomX Pegasus Plus; dual separate Air Zoom units are hidden unlike Pegasus 42 full-length unit"
+      },
+      "colorways": [
+        "White/Pure Platinum/Metallic Silver",
+        "Black/Anthracite/White",
+        "White/Dusty Cactus"
+      ],
+      "sources": [
+        "https://about.nike.com/en/newsroom/releases/nike-pegasus-41-official-images",
+        "https://weartesters.com/nike-pegasus-41-performance-review/?traffic_source=Connatix",
+        "https://www.tomsguide.com/wellness/running/i-ran-35-miles-in-the-nike-pegasus-41-and-its-my-favorite-pegasus-in-years"
+      ]
     },
     {
       "name": "Pegasus 42",
       "aliases": [
         "Peg 42"
       ],
-      "category": "trainer"
+      "category": "trainer",
+      "release_year": 2026,
+      "plate": "none",
+      "looks": {
+        "heel": "Conventional padded heel with extended collar and moderate bevel",
+        "sole": "Moderate ReactX wedge with updated waffle rubber and flex grooves exposing more foam than Pegasus 41; greater toe spring",
+        "logo": "Medium lateral midfoot swoosh on engineered mesh with printed texture",
+        "distinctive": "Roomier more upturned toe box and redrawn outsole versus Pegasus 41; full-length Air Zoom is internal so generation is hardest to confirm from side profile alone"
+      },
+      "colorways": [
+        "Photon Dust/Black/Volt/White",
+        "Black"
+      ],
+      "sources": [
+        "https://runrepeat.com/nike-pegasus-42",
+        "https://www.alastairrunning.com/nike-pegasus-42-review/",
+        "https://www.sneakerlens.com/nike-pegasus-42-review/"
+      ]
     },
     {
       "name": "Vomero 18",
       "aliases": [],
-      "category": "trainer"
+      "category": "trainer",
+      "release_year": 2025,
+      "plate": "none",
+      "looks": {
+        "heel": "Very tall wide bevelled heel with plush collar pull loop and arched heel counter",
+        "sole": "Maximum-height dual-layer ZoomX-over-ReactX stack with sweeping sidewall bands and podded rubber outsole around a midfoot depression",
+        "logo": "Swoosh on lateral sidewall over midsole band plus debossed swoosh on heel counter",
+        "distinctive": "Tallest bulky trainer silhouette here at 46mm heel; neutral Vomero lacks Structure Plus medial guidance rail and overlays"
+      },
+      "colorways": [
+        "White/teal",
+        "Medium Ash/College Grey",
+        "Black/Volt"
+      ],
+      "sources": [
+        "http://tomsguide.com/wellness/running/nike-vomero-18-review",
+        "https://runnerslab.com/nike-vomero-18-review/",
+        "https://weartesters.com/nike-vomero-18-performance-review/"
+      ]
     },
     {
       "name": "Vomero Plus",
@@ -70,7 +227,42 @@
     {
       "name": "Structure Plus",
       "aliases": [],
-      "category": "trainer"
+      "category": "trainer",
+      "release_year": 2026,
+      "plate": "none",
+      "looks": {
+        "heel": "Tall wide heel with lateral wrap and internal counter; supportive padded collar",
+        "sole": "Thick dual-layer ZoomX-over-ReactX wedge with wide base medial arch rail and lateral heel guidance; durable heel rubber and softer forefoot rubber",
+        "logo": "Lateral midfoot swoosh with accent tracing midsole sidewall in launch colorway",
+        "distinctive": "Stability overlays midfoot band and visible medial/lateral guidance geometry separate it from neutral Vomero 18; taller dual-foam stack separates it from Structure 26; exact launch month Jan vs Feb 2026 uncertain"
+      },
+      "colorways": [
+        "Iron Purple/Off Noir/Sail/Voltage Green",
+        "White/Midnight Navy/Bright Crimson"
+      ],
+      "sources": [
+        "https://about.nike.com/en/newsroom/releases/nike-structure-plus-official-images",
+        "https://run-test.outsideonline.com/gear/road-shoes/nike-structure-plus-review/",
+        "https://www.tomsguide.com/wellness/running/i-ran-35-miles-in-the-nike-structure-plus-heres-my-verdict-on-nikes-most-cushioned-stability-shoe"
+      ]
+    },
+    {
+      "name": "Alphafly 4",
+      "aliases": [],
+      "category": "super",
+      "release_year": 2026,
+      "plate": "carbon",
+      "looks": {
+        "heel": "Tall wide heel on connected platform, more stable-looking base",
+        "sole": "Max ZoomX LT foam with two redesigned forefoot Air Zoom pods, wider carbon Flyplate and AtomKnit upper",
+        "logo": "Large Swoosh on lateral side",
+        "distinctive": "twin forefoot Air pods are the key mark versus Vaporfly 4; wider/more connected sole than Alphafly 3; Sep/Oct 2026 release per Nike, colorways not verified"
+      },
+      "colorways": [],
+      "sources": [
+        "https://about.nike.com/en/newsroom/releases/nike-alphafly-4-helps-more-runners-go-the-distance-with-speed-and-confidence",
+        "https://www.nike.com/a/nike-alphafly-4-release-info"
+      ]
     }
   ],
   "Adidas": [
@@ -80,7 +272,24 @@
         "Adizero Adios Pro 3",
         "AP3"
       ],
-      "category": "super"
+      "category": "super",
+      "release_year": 2022,
+      "plate": "other",
+      "looks": {
+        "heel": "Wide-ish tall heel with beveled rear foam and low unstructured collar with small Achilles pads",
+        "sole": "Thick sculpted Lightstrike Pro slab with medial midfoot cutout and Continental rubber largely covering outsole",
+        "logo": "Oversized three stripes angled across lateral forefoot/midfoot",
+        "distinctive": "Carbon-infused EnergyRods 2.0 not a solid plate; wider platform and chunkier forefoot than Pro 4; coarse see-through Celermesh and flip-up heel flap help separate it"
+      },
+      "colorways": [
+        "Core Black/Beam Yellow/Solar Green",
+        "Cloud White/Core Black",
+        "Cloud White/Core Black/Solar Red"
+      ],
+      "sources": [
+        "https://news.adidas.com/adizero-adios-pro-3",
+        "https://www.doctorsofrunning.com/adidas-adizero-adios-pro-3-review/"
+      ]
     },
     {
       "name": "Adios Pro 4",
@@ -88,7 +297,22 @@
         "Adizero Adios Pro 4",
         "AP4"
       ],
-      "category": "super"
+      "category": "super",
+      "release_year": 2025,
+      "plate": "other",
+      "looks": {
+        "heel": "Noticeably narrow tall heel with soft-looking beveled foam and lightly padded low collar",
+        "sole": "Sleek high Lightstrike Pro slab with earlier smoother rocker and thin Lighttraxion outsole plus Continental patch at toe",
+        "logo": "Very large bold three stripes sweeping diagonally over lateral midfoot toward forefoot",
+        "distinctive": "Carbon-infused EnergyRods 2.0; borrowed Evo look on white launch shoe; narrower heel and woven Lightlock upper versus Pro 3; neon internal lockdown bands may show through; limited late-2024 release before wide 2025 availability"
+      },
+      "colorways": [
+        "White with black stripes"
+      ],
+      "sources": [
+        "https://runrepeat.com/adidas-adizero-adios-pro-4",
+        "https://therunningchannel.com/adidas-adizero-adios-pro-4-review/"
+      ]
     },
     {
       "name": "Adios Pro Evo 1",
@@ -96,7 +320,22 @@
         "Adizero Adios Pro Evo 1",
         "Evo 1"
       ],
-      "category": "super"
+      "category": "super",
+      "release_year": 2023,
+      "plate": "other",
+      "looks": {
+        "heel": "Minimal narrow heel with almost no counter or padding and thin collar",
+        "sole": "Very thick pale non-compression-molded Lightstrike Pro Evo foam with early rocker and paper-thin translucent liquid-rubber outsole",
+        "logo": "Oversized black three stripes painted diagonally across translucent lateral upper",
+        "distinctive": "Carbon-infused EnergyRods; extremely stripped translucent upper and model text on heel/midsole; lower forefoot and 6mm drop versus Evo 2"
+      },
+      "colorways": [
+        "White/Black/Crystal White"
+      ],
+      "sources": [
+        "https://therunningchannel.com/first-look-adidas-pro-evo-2/",
+        "https://www.roadtrailrun.com/2023/09/adidas-adizero-pro-evo-1-preview-at.html"
+      ]
     },
     {
       "name": "Adios Pro Evo 2",
@@ -104,14 +343,45 @@
         "Adizero Adios Pro Evo 2",
         "Evo 2"
       ],
-      "category": "super"
+      "category": "super",
+      "release_year": 2025,
+      "plate": "other",
+      "looks": {
+        "heel": "Minimal narrow unstable-looking heel with barely-there collar and thin tongue",
+        "sole": "Taller forefoot than Evo 1 giving flatter 3mm-drop profile; aggressive toe spring and thin rubber with cut lines showing foam",
+        "logo": "Bold red three stripes diagonally across silver translucent lateral upper",
+        "distinctive": "Carbon-infused EnergyRods; silver-and-red launch look is key tell versus white/black Evo 1; more forefoot foam and sharper rocker"
+      },
+      "colorways": [
+        "Silver with red stripes"
+      ],
+      "sources": [
+        "https://therunningchannel.com/first-look-adidas-pro-evo-2/",
+        "https://www.doctorsofrunning.com/adidas-adizero-adios-pro-evo-2-review/"
+      ]
     },
     {
       "name": "Takumi Sen 10",
       "aliases": [
         "Adizero Takumi Sen 10"
       ],
-      "category": "plated"
+      "category": "plated",
+      "release_year": 2024,
+      "plate": "other",
+      "looks": {
+        "heel": "Low narrow racing-flat heel with minimal padding and modest bevel",
+        "sole": "Much lower 33/27mm Lightstrike Pro stack than marathon supershoes with full Continental outsole and narrow waist",
+        "logo": "Three stripes angled across lateral forefoot/midfoot on open mesh",
+        "distinctive": "Glass-fiber EnergyRods 2.0; short-distance silhouette is far lower and narrower than Adios Pro; full-length pretzel rods replace prior forefoot rods plus heel plate"
+      },
+      "colorways": [
+        "Green Spark",
+        "white/yellow/red"
+      ],
+      "sources": [
+        "https://believeintherun.com/shoe-reviews/adidas-takumi-sen-10-review/",
+        "https://www.runningindustryalliance.com/adidas-running-re-imagines-midsole-in-adizero-takumi-sen-10/"
+      ]
     },
     {
       "name": "Takumi Sen 11",
@@ -125,21 +395,68 @@
       "aliases": [
         "Adizero Boston 12"
       ],
-      "category": "plated"
+      "category": "plated",
+      "release_year": 2023,
+      "plate": "other",
+      "looks": {
+        "heel": "Moderate-width heel with low rigid counter and sparse collar padding",
+        "sole": "Dual-foam midsole with Lightstrike Pro over Lightstrike 2.0 and lateral window hinting at rods; broad Continental rubber coverage",
+        "logo": "Three overlay stripes on lateral midfoot/forefoot",
+        "distinctive": "Glass-fiber EnergyRods 2.0; thinner race-like upper and less padded tongue/heel than Boston 13; more Lightstrike 2.0 visible in forefoot"
+      },
+      "colorways": [
+        "Lucid Lemon/Core Black (men)",
+        "Wonder Blue/Lucid Lemon (women)"
+      ],
+      "sources": [
+        "https://believeintherun.com/shoe-reviews/adidas-boston-12-first-look/",
+        "https://www.roadtrailrun.com/2023/06/adidas-adizero-boston-12-multi-tester.html"
+      ]
     },
     {
       "name": "Boston 13",
       "aliases": [
         "Adizero Boston 13"
       ],
-      "category": "plated"
+      "category": "plated",
+      "release_year": 2025,
+      "plate": "other",
+      "looks": {
+        "heel": "Moderate heel with more padded collar and heel tab than Boston 12",
+        "sole": "Slightly lower 36/30mm dual-foam stack with more Lightstrike Pro reaching forefoot and mixed Continental/Lighttraxion outsole",
+        "logo": "Three stripes angled across lateral midfoot/forefoot",
+        "distinctive": "Glass-fiber EnergyRods 2.0; padded semi-gusseted tongue/collar and reduced outsole rubber separate it from Boston 12; lateral midfoot foam cutout more pronounced"
+      },
+      "colorways": [
+        "Flash Aqua/Cloud White/Lucid Lemon",
+        "EQT colorway"
+      ],
+      "sources": [
+        "https://www.roadtrailrun.com/2025/04/adidas-adizero-boston-13-review-7.html",
+        "https://www.tomsguide.com/wellness/running/adidas-boston-13-review"
+      ]
     },
     {
       "name": "Evo SL",
       "aliases": [
         "Adizero Evo SL"
       ],
-      "category": "trainer"
+      "category": "trainer",
+      "release_year": 2025,
+      "plate": "none",
+      "looks": {
+        "heel": "Lightly padded secure heel counter with trainer-like collar despite racer silhouette",
+        "sole": "Full Lightstrike Pro slab at about 39/33mm with early rocker; Continental forefoot and clear heel rubber with exposed foam elsewhere",
+        "logo": "Oversized three stripes diagonally across lateral forefoot/midfoot echoing Pro Evo",
+        "distinctive": "Looks like Pro Evo 1/Pro 4 but has more conventional padded heel and no rods; flexible forefoot and exposed midsole foam; limited late-2024 release before wide 2025 availability"
+      },
+      "colorways": [
+        "White/black"
+      ],
+      "sources": [
+        "https://www.solereview.com/adidas-adizero-evo-sl-review/",
+        "https://www.tomsguide.com/wellness/running/adidas-adizero-evo-sl-review"
+      ]
     },
     {
       "name": "Adizero SL2",
@@ -155,46 +472,169 @@
       "aliases": [
         "Metaspeed Sky+ Paris"
       ],
-      "category": "super"
+      "category": "super",
+      "release_year": 2024,
+      "plate": "carbon",
+      "looks": {
+        "heel": "Tall narrow heel with minimal padding and exposed foam at rear where outsole stops short",
+        "sole": "High FF Turbo Plus midsole with visible plate/color-block line sitting higher and flatter through forefoot",
+        "logo": "Large black Asics tiger stripes across lateral midfoot",
+        "distinctive": "Versus Edge Paris plate line is higher/closer to foot and forefoot plate wider; otherwise near-identical launch look"
+      },
+      "colorways": [
+        "Ember neon red/black with neon-yellow midsole accents"
+      ],
+      "sources": [
+        "http://tomsguide.com/wellness/running/i-ran-50-miles-in-the-asics-metaspeed-edge-paris-carbon-racing-shoe-heres-my-verdict",
+        "https://believeintherun.com/shoe-reviews/asics-metaspeed-sky-paris-edge-paris-review/"
+      ]
     },
     {
       "name": "Metaspeed Edge Paris",
       "aliases": [
         "Metaspeed Edge+ Paris"
       ],
-      "category": "super"
+      "category": "super",
+      "release_year": 2024,
+      "plate": "carbon",
+      "looks": {
+        "heel": "Tall narrow heel with minimal padding and rear foam largely uncovered by rubber",
+        "sole": "High FF Turbo Plus midsole with deeper spoon/scoop plate line dipping lower in forefoot",
+        "logo": "Large black Asics tiger stripes across lateral midfoot",
+        "distinctive": "Versus Sky Paris forefoot plate/color-block boundary scoops lower and more aggressively; cadence model"
+      },
+      "colorways": [
+        "Ember neon red/black with neon-yellow midsole accents",
+        "yellow unisex"
+      ],
+      "sources": [
+        "http://tomsguide.com/wellness/running/i-ran-50-miles-in-the-asics-metaspeed-edge-paris-carbon-racing-shoe-heres-my-verdict",
+        "https://believeintherun.com/shoe-reviews/asics-metaspeed-sky-paris-edge-paris-review/"
+      ]
     },
     {
       "name": "Metaspeed Sky Tokyo",
       "aliases": [],
-      "category": "super"
+      "category": "super",
+      "release_year": 2025,
+      "plate": "carbon",
+      "looks": {
+        "heel": "Tall narrow minimally padded heel with translucent Motion Wrap 3.0 upper",
+        "sole": "Two-tone dual foam with cream FF Turbo Plus layer above bright-white FF Leap; flatter plate sits closer to foot",
+        "logo": "Large black Asics tiger stripes across lateral midfoot",
+        "distinctive": "Two-tone midsole separates Tokyo from Paris; versus Edge Tokyo foam order reversed and plate flatter/higher"
+      },
+      "colorways": [
+        "Flash Red/black",
+        "white/cobalt burst"
+      ],
+      "sources": [
+        "https://www.roadtrailrun.com/2025/10/asics-metaspeed-sky-tokyo-multi-tester.html",
+        "https://www.runningwarehouse.com/reviews/ASICS-Shoe-Reviews/asics-metaspeed-edge-and-sky-tokyo.html"
+      ]
     },
     {
       "name": "Metaspeed Edge Tokyo",
       "aliases": [],
-      "category": "super"
+      "category": "super",
+      "release_year": 2025,
+      "plate": "carbon",
+      "looks": {
+        "heel": "Tall narrow minimally padded heel with translucent Motion Wrap 3.0 upper",
+        "sole": "Two-tone dual foam with FF Leap on top over FF Turbo Plus; forward-angled plate scoops lower under forefoot",
+        "logo": "Large Asics tiger stripes across lateral midfoot",
+        "distinctive": "Two-tone midsole separates Tokyo from Paris; versus Sky Tokyo foam order reversed and plate more curved/deeper in forefoot"
+      },
+      "colorways": [
+        "Flash Red/black",
+        "white/cobalt burst",
+        "Aquarium/White"
+      ],
+      "sources": [
+        "https://www.runningshoesguru.com/comparison/asics-metaspeed-edge-tokyo-vs-asics-metaspeed-sky-tokyo/",
+        "https://www.runningwarehouse.com/reviews/ASICS-Shoe-Reviews/asics-metaspeed-edge-and-sky-tokyo.html"
+      ]
     },
     {
       "name": "Metaspeed Ray",
       "aliases": [],
-      "category": "super"
+      "category": "super",
+      "release_year": 2025,
+      "plate": "carbon",
+      "looks": {
+        "heel": "Narrow tapered heel with minimal foam coverage and soft unstable look",
+        "sole": "Featherweight tall soft foam, translucent Matryx upper, sparse thin rubber and much exposed foam underneath",
+        "logo": "Asics stripe logo large on lateral midfoot",
+        "distinctive": "three-quarter/teardrop forefoot plate rather than full-length; far lighter and more minimal than Metaspeed Sky/Edge Tokyo"
+      },
+      "colorways": [
+        "White launch colorway"
+      ],
+      "sources": [
+        "https://runrepeat.com/asics-metaspeed-ray",
+        "https://www.tomsguide.com/wellness/running/asics-metaspeed-ray-review"
+      ]
     },
     {
       "name": "Magic Speed 4",
       "aliases": [
         "Magicspeed 4"
       ],
-      "category": "plated"
+      "category": "plated",
+      "release_year": 2024,
+      "plate": "carbon",
+      "looks": {
+        "heel": "Very tall broad heel with vertical rear sidewalls and more trainer-like padded collar",
+        "sole": "Over-40mm FF Blast Plus stack with FF Turbo forefoot insert; central outsole groove can reveal plate",
+        "logo": "Asics tiger stripes across lateral midfoot",
+        "distinctive": "Much taller and bulkier than Metaspeed Paris despite carbon plate; daily-trainer upper and broad stable base"
+      },
+      "colorways": [],
+      "sources": [
+        "https://www.doctorsofrunning.com/asics-magic-speed-4-review-2024/",
+        "https://www.roadtrailrun.com/2024/05/asics-magic-speed-4-speeding-up-to.html"
+      ]
     },
     {
       "name": "Superblast 2",
       "aliases": [],
-      "category": "trainer"
+      "category": "trainer",
+      "release_year": 2024,
+      "plate": "none",
+      "looks": {
+        "heel": "Very tall broad heel with padded collar and stable wide rear platform",
+        "sole": "Massive about 45.5mm heel stack with FF Turbo Plus over FF Blast Plus Eco and full grippy outsole; smooth rocker",
+        "logo": "Asics tiger stripes across lateral midfoot",
+        "distinctive": "Taller and firmer-looking than Novablast 5 with premium woven upper; no plate despite race foam"
+      },
+      "colorways": [],
+      "sources": [
+        "https://assets.asics.com/system/media_libraries/17302/file.pdf",
+        "https://www.runningshoesguru.com/comparison/asics-superblast-vs-asics-novablast-3/"
+      ]
     },
     {
       "name": "Novablast 5",
       "aliases": [],
-      "category": "trainer"
+      "category": "trainer",
+      "release_year": 2024,
+      "plate": "none",
+      "looks": {
+        "heel": "Tall heel with reduced rear extension slight bevel and plush roll-top collar padding",
+        "sole": "Geometric sculpted FF Blast Max midsole about 41.5mm heel with angular design lines and forefoot pod groove",
+        "logo": "Asics tiger stripes across lateral midfoot",
+        "distinctive": "Angular geometric midsole walls are signature; lower and softer-looking than Superblast 2 and jacquard mesh upper"
+      },
+      "colorways": [
+        "Black/Carrier Grey",
+        "White/Piedmont Grey",
+        "Pure Aqua/Seal Grey",
+        "Indigo Blue/Amber"
+      ],
+      "sources": [
+        "https://corp.asics.com/en/press/article/experience-the-unique-combination-of-speed-and-bounce-in-the-new-novablasttm-5-running-shoe",
+        "https://www.rtings.com/running-shoes/reviews/asics/novablast-5"
+      ]
     }
   ],
   "Hoka": [
@@ -203,92 +643,350 @@
       "aliases": [
         "RocketX 2"
       ],
-      "category": "super"
+      "category": "super",
+      "release_year": 2023,
+      "plate": "carbon",
+      "looks": {
+        "heel": "Low padded race collar; rounded beveled heel with no prominent pull tab",
+        "sole": "Tall dual-layer PEBA wedge with steep forefoot rocker; large rear/midfoot underside cavity exposes plate; zonal rubber pods",
+        "logo": "Large HOKA lettering across lateral midfoot and heel",
+        "distinctive": "Lower 36/31mm stack than Cielo line; spoon carbon plate visible through underside cutout; thin synthetic mesh upper; forked forefoot plate"
+      },
+      "colorways": [
+        "Ceramic/Evening Primrose",
+        "Lettuce/Solar Flare",
+        "Black/Multi"
+      ],
+      "sources": [
+        "https://www.coachweb.com/gear/running-gear/hoka-rocket-x-2-review",
+        "https://www.runningshoesguru.com/reviews/road/hoka-rocket-x-2-review-2/"
+      ]
     },
     {
       "name": "Cielo X1 2.0",
       "aliases": [
         "Cielo X1 2"
       ],
-      "category": "super"
+      "category": "super",
+      "release_year": 2025,
+      "plate": "carbon",
+      "looks": {
+        "heel": "Minimal cushioned collar; sculpted narrow heel with aggressive rear bevel",
+        "sole": "Very tall PEBA platform with dramatic forefoot rocker and foam sidewalls; large medial midsole cutout reveals winged carbon plate; sticky rubber in high-wear zones",
+        "logo": "Large HOKA lettering on lateral side, flowing toward heel",
+        "distinctive": "Cutout moved to medial side versus original Cielo X1; thinner jacquard mesh; narrower less stable-looking base than Rocket X 2"
+      },
+      "colorways": [
+        "Frost/Black"
+      ],
+      "sources": [
+        "http://tomsguide.com/wellness/running/hoka-cielo-x1-2-0-review",
+        "https://weartesters.com/hoka-cielo-x1-2-0-performance-review/",
+        "https://www.fleetfeet.com/blog/hoka-cielo-x1-2-0-review-more-bounce-more-cushion-more-prs"
+      ]
     },
     {
       "name": "Cielo X1 3.0",
       "aliases": [
         "Cielo X1 3"
       ],
-      "category": "super"
+      "category": "super",
+      "release_year": 2026,
+      "plate": "carbon",
+      "looks": {
+        "heel": "Streamlined minimal heel and tongue; refined wider-looking heel geometry for stability",
+        "sole": "Tall dual-layer PEBA wedge with aggressive MetaRocker; no large medial or lateral cutouts; compression-molded polyurethane outsole",
+        "logo": "Large HOKA lettering on lateral upper/midsole area",
+        "distinctive": "Asymmetrical lacing and leno-weave upper distinguish it from 2.0; lightest Cielo; solid sidewall without 2.0 medial window"
+      },
+      "colorways": [
+        "Neon Yuzu/Thyme",
+        "Alabaster/Yellow Gold"
+      ],
+      "sources": [
+        "https://gearjunkie.com/footwear/hoka-cielo-x1-3-0-race-shoe",
+        "https://www.hoka.com/en/us/all-gender-footwear/cielo-x1-3.0/198605520327.html",
+        "https://www.nasdaq.com/press-release/introducing-cielo-x1-30-propulsive-ride-built-race-day-2026-01-29"
+      ]
     },
     {
       "name": "Mach X 2",
       "aliases": [
         "MachX 2"
       ],
-      "category": "plated"
+      "category": "plated",
+      "release_year": 2024,
+      "plate": "other",
+      "looks": {
+        "heel": "Very thin race-style collar with small side pads; flexible heel counter and prominent rear seam",
+        "sole": "Extra-tall dual-foam stack, PEBA over EVA; aggressive rocker; central underside cutouts; sparse sticky rubber at forefoot and heel edges",
+        "logo": "Large HOKA lettering on lateral midfoot; MACH X 2 text at rear heel",
+        "distinctive": "Visible Pebax plate winglets protrude at lateral forefoot; much taller and more cutaway than Mach 6; woven racer upper"
+      },
+      "colorways": [],
+      "sources": [
+        "https://findmyfootwear.com/hoka-mach-x2-vs-mach-6-do-you-need-the-x-factor/",
+        "https://weartesters.com/hoka-mach-x-2-performance-review/",
+        "https://www.fleetfeet.com/blog/hoka-mach-x-2-review-more-peba-more-pep"
+      ]
     },
     {
       "name": "Mach 6",
       "aliases": [],
-      "category": "trainer"
+      "category": "trainer",
+      "release_year": 2024,
+      "plate": "none",
+      "looks": {
+        "heel": "Medium-padded traditional collar; firmer heel counter with padded rear pull",
+        "sole": "Single-layer supercritical EVA wedge with moderate rocker; broad Durabrasion rubber coverage and no plate cutout",
+        "logo": "Large HOKA lettering across lateral midfoot",
+        "distinctive": "No visible plate winglet; lower 37/32mm men's stack than Mach X 2; creel jacquard upper and fuller rubber outsole than Mach 5"
+      },
+      "colorways": [],
+      "sources": [
+        "https://findmyfootwear.com/hoka-mach-x2-vs-mach-6-do-you-need-the-x-factor/",
+        "https://weartesters.com/hoka-mach-6-performance-review/",
+        "https://www.coachweb.com/gear/running-shoes/hoka-mach-6-review"
+      ]
     },
     {
       "name": "Clifton 9",
       "aliases": [],
-      "category": "trainer"
+      "category": "trainer",
+      "release_year": 2023,
+      "plate": "none",
+      "looks": {
+        "heel": "Plush collar with extended flared heel pull tab and reflective rear panel",
+        "sole": "Thick single-piece CMEVA midsole with early rocker; wide stable base; segmented Durabrasion rubber lugs",
+        "logo": "Large HOKA lettering on lateral midfoot/heel",
+        "distinctive": "Lower 5mm-drop profile than Clifton 10; stripped knit upper without overlays; elongated heel tab; narrower platform than 10"
+      },
+      "colorways": [
+        "Cyclamen/Sweet Lilac",
+        "Black/All Aboard",
+        "Black/White"
+      ],
+      "sources": [
+        "https://www.runningshoesguru.com/comparison/hoka-clifton-10-vs-hoka-clifton-9/",
+        "https://www.tomsguide.com/reviews/hoka-clifton-9",
+        "https://www.treelinereview.com/gearreviews/hoka-clifton-9-running-shoe-review"
+      ]
     },
     {
       "name": "Clifton 10",
       "aliases": [],
-      "category": "trainer"
+      "category": "trainer",
+      "release_year": 2025,
+      "plate": "none",
+      "looks": {
+        "heel": "Padded collar with extended heel pull tab labeled CLIFTON 10 at rear",
+        "sole": "Taller chunkier CMEVA stack than Clifton 9; wider forefoot and platform; rear Active Foot Frame; segmented rubber outsole",
+        "logo": "Oversized HOKA lettering printed on lateral side; model name on heel tab",
+        "distinctive": "8mm drop and visibly taller/wider midsole than Clifton 9; jacquard knit upper; roomier forefoot"
+      },
+      "colorways": [
+        "Sage/Neon Flame"
+      ],
+      "sources": [
+        "https://productbible.com/blog/hoka-clifton-9-vs-10",
+        "https://www.runningshoesguru.com/comparison/hoka-clifton-10-vs-hoka-clifton-9/"
+      ]
     }
   ],
   "Saucony": [
     {
       "name": "Endorphin Elite",
       "aliases": [],
-      "category": "super"
+      "category": "super",
+      "release_year": 2023,
+      "plate": "carbon",
+      "looks": {
+        "heel": "Minimal knit race collar; sculpted heel counter integrated into tall foam rails",
+        "sole": "Tall PWRRUN HG wedge with high toe spring; colored upper foam rail wraps foot over paler lower foam; thin near-full rubber outsole; underside hole exposes plate",
+        "logo": "Saucony river logo on lateral midfoot; small branding at heel",
+        "distinctive": "Slotted forefoot carbon plate; midfoot strap wraps under plate; busy knit/mesh upper with cutouts; launch shoe almost entirely acid green"
+      },
+      "colorways": [
+        "Slime"
+      ],
+      "sources": [
+        "https://www.advnture.com/reviews/saucony-endorphin-elite",
+        "https://www.fleetfeet.com/blog/shoe-review-saucony-endorphin-elite",
+        "https://www.runningshoesguru.com/reviews/road/saucony-endorphin-elite-review/"
+      ]
     },
     {
       "name": "Endorphin Elite 2",
       "aliases": [],
-      "category": "super"
+      "category": "super",
+      "release_year": 2025,
+      "plate": "carbon",
+      "looks": {
+        "heel": "Sock-like minimal collar with low padded heel",
+        "sole": "Very tall soft IncrediRUN wedge with late aggressive rocker; deep medial/midfoot cutout exposes split carbon plate; four-piece PWRTRAC rubber outsole",
+        "logo": "Saucony river logo on lateral side; saucony text embossed on lateral heel midsole; ENDORPHIN ELITE 2 text near midfoot on some colorways",
+        "distinctive": "Full-length split/slotted plate and ultra-soft foam; cleaner translucent knit upper than Elite 1; limited July 2024 release before March 2025 general launch"
+      },
+      "colorways": [
+        "White/Peel",
+        "Citron/Black"
+      ],
+      "sources": [
+        "https://runrepeat.com/saucony-endorphin-elite-2",
+        "https://www.soleretriever.com/news/articles/saucony-endorphin-elite-2-release-date-march-2025",
+        "https://www.tomsguide.com/wellness/running/saucony-endorphin-elite-2-review"
+      ]
     },
     {
       "name": "Endorphin Pro 4",
       "aliases": [],
-      "category": "super"
+      "category": "super",
+      "release_year": 2024,
+      "plate": "carbon",
+      "looks": {
+        "heel": "Padded race collar with integrated knit tongue; structured heel counter",
+        "sole": "Tall dual-foam wedge, PWRRUN HG over PWRRUN PB; S-curve carbon plate; central midsole channel; lattice forefoot rubber and two heel rubber zones",
+        "logo": "Saucony river logo large on lateral midfoot; SPEEDROLL branding visible in midsole cutout",
+        "distinctive": "Taller 39.5/31.5mm stack and lighter gauze mesh than Speed 4; carbon plate; shares lattice outsole language with Speed 4 but smaller lattice gaps"
+      },
+      "colorways": [
+        "White/Violet",
+        "White/Black"
+      ],
+      "sources": [
+        "https://believeintherun.com/shoe-reviews/saucony-endorphin-pro-4-review/",
+        "https://findmyfootwear.com/saucony-endorphin-pro-4-vs-endorphin-speed-4-which-speedy-saucony-is-the-best/",
+        "https://runrepeat.com/saucony-endorphin-pro-4"
+      ]
     },
     {
       "name": "Endorphin Speed 4",
       "aliases": [],
-      "category": "plated"
+      "category": "plated",
+      "release_year": 2024,
+      "plate": "other",
+      "looks": {
+        "heel": "More padded trainer collar and gusseted tongue than Pro 4; conventional heel counter",
+        "sole": "PWRRUN PB wedge with winged nylon plate; wider sculpted base and deep sidewalls; lattice rubber forefoot and heel with larger gaps than Pro 4",
+        "logo": "Saucony river logo on lateral midfoot",
+        "distinctive": "Lower 36/28mm stack than Pro 4; thicker zonal mesh and more heel/tongue padding; nylon rather than carbon plate"
+      },
+      "colorways": [
+        "Black/White",
+        "Infrared/Black"
+      ],
+      "sources": [
+        "http://tomsguide.com/wellness/running/saucony-endorphin-speed-4-review",
+        "https://findmyfootwear.com/saucony-endorphin-pro-4-vs-endorphin-speed-4-which-speedy-saucony-is-the-best/",
+        "https://run.outsideonline.com/gear/road-shoes/first-run-review-saucony-endorphin-speed-4/?scope=anon"
+      ]
     },
     {
       "name": "Endorphin Speed 5",
       "aliases": [],
-      "category": "plated"
+      "category": "plated",
+      "release_year": 2025,
+      "plate": "other",
+      "looks": {
+        "heel": "Normal-width heel with mild collar padding; more structured 3D heel counter than Speed 4",
+        "sole": "PWRRUN PB wedge with nylon plate; central underside cutout can reveal bright plate; minimal rubber overlays with exposed foam; longer longitudinal outsole groove",
+        "logo": "Saucony river logo on lateral midfoot",
+        "distinctive": "Same 36/28mm stack as Speed 4 but hexagon engineered mesh, wider forefoot, smoother heel bevel; plate keeps medial wing and drops lateral wing"
+      },
+      "colorways": [],
+      "sources": [
+        "https://runnerslab.com/saucony-endorphin-speed-5-review/",
+        "https://runrepeat.com/saucony-endorphin-speed-5",
+        "https://www.doctorsofrunning.com/saucony-endorphin-speed-5-review-2025/"
+      ]
     }
   ],
   "Brooks": [
     {
       "name": "Hyperion Elite 4",
       "aliases": [],
-      "category": "super"
+      "category": "super",
+      "release_year": 2024,
+      "plate": "carbon",
+      "looks": {
+        "heel": "Broad tall heel with bevelled rear edge and low race collar",
+        "sole": "Smooth sculpted 40mm midsole with a midfoot side cutout exposing the latticed plate; thin rubber outsole",
+        "logo": "Large Brooks chevron on lateral rear-to-midfoot with model text along midsole",
+        "distinctive": "DNA FLASH v2 text and exposed lattice plate window separate it from the softer-looking Elite 5 and from the 2025 Elite 4 PB twin"
+      },
+      "colorways": [
+        "Illusion Blue/Coral/Orange",
+        "Diva Pink/Crystal Seas/Black"
+      ],
+      "sources": [
+        "https://runrepeat.com/brooks-hyperion-elite-4",
+        "https://www.coachweb.com/gear/running-shoes/brooks-hyperion-elite-4-review"
+      ]
     },
     {
       "name": "Hyperion Elite 5",
       "aliases": [],
-      "category": "super"
+      "category": "super",
+      "release_year": 2025,
+      "plate": "carbon",
+      "looks": {
+        "heel": "Narrower tall heel than Elite 4 with low minimal collar",
+        "sole": "Smooth PEBA midsole with a row of small oval side windows along the midfoot and filled-over outsole window",
+        "logo": "Very large printed BROOKS lettering across both sides of the upper",
+        "distinctive": "Side orb windows plus big side wordmark and slimmer heel distinguish it from Elite 4/4 PB"
+      },
+      "colorways": [
+        "Pink Clay/Atomizer Blue",
+        "Nimbus/White/Red"
+      ],
+      "sources": [
+        "https://www.roadtrailrun.com/2025/07/brooks-hyperion-elite-5-multi-tester.html",
+        "https://www.solereview.com/brooks-hyperion-elite-5-review/",
+        "https://www.tomsguide.com/wellness/fitness/brooks-hyperion-elite-5-review"
+      ]
     },
     {
       "name": "Hyperion Max 2",
       "aliases": [],
-      "category": "plated"
+      "category": "plated",
+      "release_year": 2024,
+      "plate": "other",
+      "looks": {
+        "heel": "Moderately tall heel with a pronounced extended heel tab and padded collar",
+        "sole": "36mm rockered midsole in two foam layers with a visible horizontal split and partial rubber outsole",
+        "logo": "Brooks chevron on lateral midfoot",
+        "distinctive": "Elf-like heel tab plus padded knit upper and lower stack than Elite models; nylon/Pebax SpeedVault plate not carbon"
+      },
+      "colorways": [
+        "Crystal Seas/Diva Pink/Black",
+        "grey with pink collar and orange midsole accents"
+      ],
+      "sources": [
+        "https://runrepeat.com/brooks-hyperion-max-2",
+        "https://www.220triathlon.com/gear/run/run-shoes/brooks-hyperion-max-2-review",
+        "https://www.fleetfeet.com/blog/brooks-hyperion-max-2-review"
+      ]
     },
     {
       "name": "Glycerin Max",
       "aliases": [],
-      "category": "trainer"
+      "category": "trainer",
+      "release_year": 2024,
+      "plate": "none",
+      "looks": {
+        "heel": "Very tall broad heel with strongly bevelled rear and plush padded collar",
+        "sole": "Chunky 45mm two-density midsole with caged outer foam look and aggressive toe and heel rocker swoop",
+        "logo": "Brooks chevron on lateral midfoot",
+        "distinctive": "Tallest Brooks here and no plate window; much bulkier and more padded than Hyperion Max 2"
+      },
+      "colorways": [
+        "Grey/Black/Nightlife",
+        "White/Black/Diva Pink"
+      ],
+      "sources": [
+        "https://weartesters.com/brooks-glycerin-max-performance-review/",
+        "https://www.tomsguide.com/wellness/fitness/we-ran-55-miles-in-the-brooks-glycerin-max-and-its-a-shoe-that-delivers-both-comfort-and-energy-return"
+      ]
     }
   ],
   "New Balance": [
@@ -298,7 +996,23 @@
         "FuelCell SuperComp Elite v4",
         "SuperComp Elite v4"
       ],
-      "category": "super"
+      "category": "super",
+      "release_year": 2024,
+      "plate": "carbon",
+      "looks": {
+        "heel": "Wide flared tall heel giving a stable squared rear view",
+        "sole": "Angular faceted geometric midsole sidewalls at 40/36mm with central underside channel and generous rubber",
+        "logo": "Large N logo on lateral midfoot",
+        "distinctive": "Widest and flattest-looking SC Elite with low 4mm drop; broader heel and forefoot than v5"
+      },
+      "colorways": [
+        "White/Lime/Mango",
+        "Cyber Jade"
+      ],
+      "sources": [
+        "https://weartesters.com/new-balance-fuelcell-sc-elite-v4-performance-review/",
+        "https://www.coachweb.com/gear/running-shoes/new-balance-fuelcell-sc-elite-v4-review"
+      ]
     },
     {
       "name": "SC Elite v5",
@@ -306,7 +1020,23 @@
         "FuelCell SuperComp Elite v5",
         "SuperComp Elite v5"
       ],
-      "category": "super"
+      "category": "super",
+      "release_year": 2025,
+      "plate": "carbon",
+      "looks": {
+        "heel": "Noticeably slimmer narrower heel than v4 with more padded rear collar",
+        "sole": "Sleeker 40/32mm midsole with less foam volume and midfoot outsole cutout showing corrugated plate",
+        "logo": "Large N logo on lateral midfoot",
+        "distinctive": "Narrow platform and thinner forefoot than v4; 8mm drop silhouette"
+      },
+      "colorways": [
+        "White/Urgent Red",
+        "2025 NYC Marathon edition"
+      ],
+      "sources": [
+        "https://believeintherun.com/shoe-reviews/new-balance-sc-elite-v5-review/",
+        "https://www.tomsguide.com/wellness/running/new-balance-sc-elite-v5-review"
+      ]
     },
     {
       "name": "SC Pacer v2",
@@ -320,33 +1050,117 @@
       "aliases": [
         "FuelCell SuperComp Trainer v3"
       ],
-      "category": "plated"
+      "category": "plated",
+      "release_year": 2024,
+      "plate": "carbon",
+      "looks": {
+        "heel": "Broad tall heel with high midsole sidewalls cupping the rearfoot",
+        "sole": "Faceted geometric 40/34mm midsole like SC Elite v4 but bulkier with long central channel underneath",
+        "logo": "Large N logo on lateral midfoot",
+        "distinctive": "Looks like a heavier padded Elite v4; engineered mesh trainer upper and forked plate visible in channel"
+      },
+      "colorways": [
+        "White/Cyber Jade",
+        "White/Orange"
+      ],
+      "sources": [
+        "https://runrepeat.com/new-balance-fuel-cell-super-comp-trainer-v-3",
+        "https://weartesters.com/new-balance-sc-trainer-v3-performance-review/",
+        "https://www.tomsguide.com/wellness/running/new-balance-fuelcell-sc-trainer-v3-review"
+      ]
     },
     {
       "name": "Rebel v4",
       "aliases": [
         "FuelCell Rebel v4"
       ],
-      "category": "trainer"
+      "category": "trainer",
+      "release_year": 2024,
+      "plate": "none",
+      "looks": {
+        "heel": "Low wide heel with angular bevels and short heel collar/tongue",
+        "sole": "Low 30/24mm geometric midsole flaring wide at forefoot with much exposed foam underneath",
+        "logo": "Large N logo on lateral midfoot",
+        "distinctive": "Lowest stack NB here; wide angular base without SC channel or plate"
+      },
+      "colorways": [
+        "White/Bleached Lime Glow",
+        "Cyber Jade/White/Black",
+        "White/Linen"
+      ],
+      "sources": [
+        "https://www.coachweb.com/gear/running-shoes/new-balance-fuelcell-rebel-v4-review",
+        "https://www.roadtrailrun.com/2024/01/new-balance-fuelcell-rebel-v4-multi_8.html"
+      ]
     },
     {
       "name": "Rebel v5",
       "aliases": [
         "FuelCell Rebel v5"
       ],
-      "category": "trainer"
+      "category": "trainer",
+      "release_year": 2025,
+      "plate": "none",
+      "looks": {
+        "heel": "Taller heel than v4 with softer padded heel tab and longer tongue",
+        "sole": "Chunkier 35/29mm geometric midsole with thicker forefoot and heel rubber than v4",
+        "logo": "Large N logo on lateral midfoot",
+        "distinctive": "Same Rebel family shape as v4 but visibly more foam underfoot and friendlier heel collar"
+      },
+      "colorways": [
+        "Angora/Earth Shadow/Sea Salt",
+        "Urgent Red/White"
+      ],
+      "sources": [
+        "https://runrepeat.com/new-balance-fuel-cell-rebel-v-5",
+        "https://www.fleetfeet.com/blog/new-balance-fuelcell-rebel-v5-review-more-foam-less-fast",
+        "https://www.tomsguide.com/wellness/running/new-balance-rebel-v5-review"
+      ]
     }
   ],
   "On": [
     {
       "name": "Cloudboom Echo 3",
       "aliases": [],
-      "category": "super"
+      "category": "super",
+      "release_year": 2023,
+      "plate": "carbon",
+      "looks": {
+        "heel": "Narrow tall heel with minimal collar and steep rear bevel",
+        "sole": "Relatively smooth 37/28mm midsole with only small side holes revealing the plate and subdued CloudTec pods",
+        "logo": "On logo on lateral midfoot/forefoot",
+        "distinctive": "Narrower and more hole-punched than Strike; high-drop rockered profile"
+      },
+      "colorways": [
+        "White/Mint"
+      ],
+      "sources": [
+        "https://www.coachweb.com/gear/running-shoes/on-cloudboom-echo-3-review",
+        "https://www.doctorsofrunning.com/on-cloudboom-echo-3-review-2023/",
+        "https://www.techradar.com/health-fitness/on-cloudboom-echo-3-review"
+      ]
     },
     {
       "name": "Cloudboom Strike",
       "aliases": [],
-      "category": "super"
+      "category": "super",
+      "release_year": 2024,
+      "plate": "carbon",
+      "looks": {
+        "heel": "Narrow heel but very tall forefoot giving an almost level 39.5/35.5mm profile",
+        "sole": "Sculpted smooth midsole with gradient heel colour and thin translucent-looking upper; removable Bounceboard insole inside",
+        "logo": "Large On logo on lateral side with ON RUNNING text on midsole/upper",
+        "distinctive": "Forefoot nearly as thick as heel and orange Bounceboard/prism gradient separate it from Echo 3"
+      },
+      "colorways": [
+        "White/Black/Orange",
+        "White/Horizon",
+        "Prism white with blue-orange gradient"
+      ],
+      "sources": [
+        "https://sixminutemile.com/post/ons-cloudboom-strike-is-an-innovative-versatile-and-fast-racing-shoe/",
+        "https://www.doctorsofrunning.com/on-cloudboom-strike-review-2024-their/"
+      ]
     },
     {
       "name": "Cloudboom Max",
@@ -363,19 +1177,72 @@
       "aliases": [
         "Cloudmonster Hyper 3"
       ],
-      "category": "trainer"
+      "category": "trainer",
+      "release_year": 2026,
+      "plate": "none",
+      "looks": {
+        "heel": "Broad tall heel with kicked-out rockered rear midsole",
+        "sole": "Two-tier look: smooth Helion HF top layer over firmer CloudTec pod base with large hollow pods",
+        "logo": "On logo on lateral midfoot",
+        "distinctive": "Giant CloudTec pods plus smooth top foam layer and no plate; taller and more two-layer than Cloudeclipse; launched March 19 2026"
+      },
+      "colorways": [
+        "Lily/Limelight",
+        "Black/Ivory",
+        "Glacier/Black"
+      ],
+      "sources": [
+        "https://trailandkale.com/on-cloudmonster-3-hyper-super-trainers-review/",
+        "https://www.alastairrunning.com/on-cloudmonster-3-hyper-review/",
+        "https://www.rtings.com/running-shoes/reviews/on/cloudmonster-3-hyper"
+      ]
     },
     {
       "name": "Cloudboom Zone",
       "aliases": [],
-      "category": "plated"
+      "category": "plated",
+      "release_year": 2024,
+      "plate": "other",
+      "looks": {
+        "heel": "Moderate heel retaining CloudTec cutouts only at the rear; snug collar",
+        "sole": "Lower smoother PEBA midsole with most Cloud pods removed and fuller rubber outsole than Strike",
+        "logo": "ON RUNNING wordmark along lateral upper with On logo",
+        "distinctive": "99 and lightning mark on heel on launch version; asymmetric orange/green sides; partial midfoot shank only not a full forefoot plate; plate material inconsistently described (partial carbon vs plastic) so coded other"
+      },
+      "colorways": [
+        "White/Flame with orange and green asymmetric sides"
+      ],
+      "sources": [
+        "https://superbeeee.com/en/post/2025/03/on-cloudboom-zone-review/",
+        "https://www.rtings.com/running-shoes/reviews/on/cloudboom-zone-running-shoe",
+        "https://www.supwell.com/shoes/on-cloudboom-zone"
+      ]
     },
     {
       "name": "Cloudeclipse",
       "aliases": [
         "Cloud Eclipse"
       ],
-      "category": "trainer"
+      "category": "trainer",
+      "release_year": 2023,
+      "plate": "other",
+      "looks": {
+        "heel": "Tall broad heel with semi-rigid counter and padded collar",
+        "sole": "Double layer of angled CloudTec Phase hollows along the sidewall like domino slots over a near-continuous outsole",
+        "logo": "On logo on lateral forefoot/midfoot",
+        "distinctive": "Angled sequential hollows rather than round Cloudmonster pods; only an X-shaped TPU midfoot Speedboard shank not a propulsion plate"
+      },
+      "colorways": [
+        "Alloy/White",
+        "Black/Frost",
+        "Fade/Sand",
+        "Rock/Lima"
+      ],
+      "sources": [
+        "https://runningvalencia.com/en/sneakers/on-cloudeclipse-review/",
+        "https://runrepeat.com/on-cloudeclipse",
+        "https://www.fleetfeet.com/blog/on-cloudeclipse-review"
+      ]
     }
   ],
   "Puma": [
@@ -385,7 +1252,24 @@
         "FastR Nitro Elite 2",
         "Fast-R 2"
       ],
-      "category": "super"
+      "category": "super",
+      "release_year": 2024,
+      "plate": "carbon",
+      "looks": {
+        "heel": "Separate rear heel pod with steep bevel and visible gap ahead of it",
+        "sole": "Tall foam in two decoupled chunks; exposed carbon plate juts past the toes like an underbite; thin rubber forefoot and heel pads",
+        "logo": "Large Puma Formstrip sweeping along lateral midfoot; small cat on tongue/heel",
+        "distinctive": "Fully split heel/forefoot midsole and protruding toe plate distinguish it from Deviate Elite 3; chunkier and heavier-looking than Fast-R 3; limited Dec 2023 Ekiden release before Feb 2024 full launch"
+      },
+      "colorways": [
+        "Sun Stream/Sunset Glow/White",
+        "White/Yellow Alert",
+        "Ekiden"
+      ],
+      "sources": [
+        "https://us.puma.com/us/en/pd/fast-r-nitro-elite-2-mens-road-running-shoes/310217?swatch=01&size=0240",
+        "https://www.coachweb.com/gear/running-shoes/puma-fast-r-2-nitro-elite-review"
+      ]
     },
     {
       "name": "Fast-R Nitro Elite 3",
@@ -393,19 +1277,68 @@
         "FastR Nitro Elite 3",
         "Fast-R 3"
       ],
-      "category": "super"
+      "category": "super",
+      "release_year": 2025,
+      "plate": "carbon",
+      "looks": {
+        "heel": "Sculpted rear pod with deep under-heel cutout and aggressive bevel",
+        "sole": "Very light tall rockered foam, less fully decoupled than v2, large sole cutout showing plate; plate tip extends slightly past forefoot; translucent minimal upper",
+        "logo": "Large dark Formstrip on lateral side, often red-outlined on launch shoe; small cat branding",
+        "distinctive": "Slimmer translucent upper and two-tone split-looking midsole versus v2; much more cut away than Deviate Elite 3"
+      },
+      "colorways": [
+        "White/Glowing Red/Mint Melt",
+        "Apple Spritz/Deep Plum",
+        "Fresh Water/Lemon Crush/Black"
+      ],
+      "sources": [
+        "https://runrepeat.com/puma-fast-r-nitro-elite-3",
+        "https://us.puma.com/us/en/pd/fast-r-nitro-elite-3-mens-road-running-shoes/312060?swatch=01&size=0260",
+        "https://www.tomsguide.com/wellness/running/puma-fast-r-nitro-elite-3-review"
+      ]
     },
     {
       "name": "Deviate Nitro Elite 3",
       "aliases": [
         "DNE 3"
       ],
-      "category": "super"
+      "category": "super",
+      "release_year": 2024,
+      "plate": "carbon",
+      "looks": {
+        "heel": "Conventional tall heel with moderate bevel and no cut-off pod",
+        "sole": "Continuous narrow 40mm foam stack with strong forefoot rocker; mostly covered forefoot rubber and two heel strips; sleek monomesh upper",
+        "logo": "Large lateral Formstrip through midfoot; Puma cat near heel/tongue",
+        "distinctive": "Normal continuous super-shoe silhouette, unlike split Fast-R models; narrower and sleeker than Deviate Nitro 3 trainer"
+      },
+      "colorways": [
+        "Orange launch colorway",
+        "blue colorway"
+      ],
+      "sources": [
+        "https://runrepeat.com/puma-deviate-nitro-elite-3",
+        "https://www.tomsguide.com/wellness/running/i-ran-40-miles-in-the-puma-deviate-nitro-elite-3-carbon-racing-shoe-heres-my-verdict"
+      ]
     },
     {
       "name": "Deviate Nitro 3",
       "aliases": [],
-      "category": "plated"
+      "category": "plated",
+      "release_year": 2024,
+      "plate": "other",
+      "looks": {
+        "heel": "Full padded heel counter on tall trainer heel, mild bevel",
+        "sole": "Chunky two-density layered midsole, wide flared forefoot, extensive PUMAGRIP rubber and central groove showing forked plate; padded engineered-mesh upper",
+        "logo": "Large lateral Formstrip; cat logo on heel/tongue",
+        "distinctive": "Visibly bulkier, more padded and wider than Deviate Elite 3; forked carbon-composite plate rather than full stiff race plate"
+      },
+      "colorways": [
+        "Fireglow orange/red launch colorway"
+      ],
+      "sources": [
+        "https://run.outsideonline.com/gear/road-shoes/puma-deviate-nitro-3-review/?scope=anon",
+        "https://www.tomsguide.com/wellness/running/i-ran-30-miles-in-the-puma-deviate-nitro-3-heres-my-verdict"
+      ]
     },
     {
       "name": "Velocity Nitro 3",
@@ -419,14 +1352,48 @@
       "aliases": [
         "Rebellion Pro 2"
       ],
-      "category": "super"
+      "category": "super",
+      "release_year": 2024,
+      "plate": "other",
+      "looks": {
+        "heel": "Extreme cut-off heel; rear foam ends well short with huge bevel",
+        "sole": "Towering midfoot peak and sharp forward rocker; long central sole groove exposing plate; broad G3 rubber coverage",
+        "logo": "Large Mizuno Runbird logo on lateral midfoot/heel",
+        "distinctive": "Carbon-infused plate; heel appears missing compared with normal racers; lower/less towering than Pro 3 and commonly all-white or all-red"
+      },
+      "colorways": [
+        "White",
+        "red (UK)"
+      ],
+      "sources": [
+        "https://runrepeat.com/mizuno-wave-rebellion-pro-2",
+        "https://www.tomsguide.com/wellness/running/i-ran-35-miles-in-the-mizuno-wave-rebellion-pro-2-and-its-the-most-radical-racing-shoe-ive-tested"
+      ]
     },
     {
       "name": "Wave Rebellion Pro 3",
       "aliases": [
         "Rebellion Pro 3"
       ],
-      "category": "super"
+      "category": "super",
+      "release_year": 2025,
+      "plate": "other",
+      "looks": {
+        "heel": "Even more extreme cut-out heel with recalibrated bevel",
+        "sole": "Colossal sculpted midfoot stack over 60mm at peak, aggressive rocker, small plate window in otherwise full G3 outsole; thin engineered mesh",
+        "logo": "Large Runbird on lateral side; Mizuno lettering on heel/midsole area",
+        "distinctive": "Carbon-infused plate; tallest, most tower-like Rebellion; launch neo-mint or mismatched red/blue Oni Hayai pair; earlier zebra Beta version may appear in elite photos (Beta late 2024, general sale 2025)"
+      },
+      "colorways": [
+        "Neo Mint/Black",
+        "Oni Hayai red-and-blue mismatched pair",
+        "zebra Beta"
+      ],
+      "sources": [
+        "https://runrepeat.com/mizuno-wave-rebellion-pro-3",
+        "https://usa.mizuno.com/running-unisex-wave-rebellion-pro-3-oni-hayai-running-shoe/",
+        "https://www.tomsguide.com/wellness/running/mizuno-wave-rebellion-pro-3-review"
+      ]
     },
     {
       "name": "Neo Vista",
@@ -440,14 +1407,47 @@
       "aliases": [
         "GOrun Aero Burst"
       ],
-      "category": "super"
+      "category": "plated",
+      "release_year": 2025,
+      "plate": "other",
+      "looks": {
+        "heel": "Bulky padded heel cup with bevelled max-cushion rear",
+        "sole": "Very tall sculpted dual-density foam with high sidewalls, pronounced rocker and durable Goodyear rubber; padded engineered mesh",
+        "logo": "Oversized Skechers S on lateral midfoot; Aero Burst tongue branding",
+        "distinctive": "Max-cushion trainer bulk and padded upper separate it from Speed Freek; only a forefoot carbon-infused H-plate, not a full race plate"
+      },
+      "colorways": [
+        "Black/White",
+        "White/Light Blue",
+        "White/Black/Blue",
+        "grey/blue"
+      ],
+      "sources": [
+        "https://www.doctorsofrunning.com/skechers-aero-burst-review-2025/",
+        "https://www.runningshoesguru.com/reviews/road/skechers-aero-burst-review/"
+      ]
     },
     {
       "name": "Speed Freek",
       "aliases": [
         "GOrun Speed Freek"
       ],
-      "category": "super"
+      "category": "super",
+      "release_year": 2021,
+      "plate": "other",
+      "looks": {
+        "heel": "Low minimal heel with strong bevel and little padding",
+        "sole": "Lower 34mm rockered Hyperburst foam, flared forefoot sidewalls with visible carbon-infused winglet plate, sparse Goodyear rubber; ultra-thin monomesh",
+        "logo": "Skechers S on lateral midfoot; GOrun/Speed Freek branding",
+        "distinctive": "Older lower-stack racer; visible forefoot winglet and paper-thin upper versus bulky Aero Burst"
+      },
+      "colorways": [
+        "White/black launch-style colorway"
+      ],
+      "sources": [
+        "https://www.doctorsofrunning.com/skechers-gorun-speed-freek-review/",
+        "https://www.roadtrailrun.com/2021/07/skechers-performance-go-run-speed-freek.html"
+      ]
     },
     {
       "name": "Razor 4",
@@ -461,12 +1461,57 @@
     {
       "name": "Vanish Carbon 2",
       "aliases": [],
-      "category": "plated"
+      "category": "super",
+      "release_year": 2024,
+      "plate": "carbon",
+      "looks": {
+        "heel": "Level zero-drop heel, same height as forefoot, modest bevel",
+        "sole": "36mm foam front and back, wide foot-shaped toe box, broad rubber coverage with three forefoot flex grooves exposing plate; split-fabric airy upper",
+        "logo": "Altra logo/wordmark on lateral heel-midfoot area",
+        "distinctive": "Only zero-drop, wide-toe-box super shoe in this set; heel does not sit higher than forefoot"
+      },
+      "colorways": [
+        "White/Coral",
+        "White/Lime",
+        "Black"
+      ],
+      "sources": [
+        "https://believeintherun.com/shoe-reviews/altra-vanish-carbon-2-review/",
+        "https://eu.altrarunning.com/en-gb/products/womens-vanish-carbon-2-al0a85pd161",
+        "https://www.coachweb.com/gear/running-shoes/altra-vanish-carbon-2-release-date-announced"
+      ]
     },
     {
       "name": "Escalante 4",
       "aliases": [],
       "category": "trainer"
+    }
+  ],
+  "Other": [
+    {
+      "name": "Aero Glide 4",
+      "aliases": [],
+      "category": "trainer",
+      "brand": "Salomon",
+      "release_year": 2026,
+      "plate": "none",
+      "looks": {
+        "heel": "Tall flared max-cushion heel with lateral flare and bevel",
+        "sole": "Thick beaded-looking optiFOAM2 stack, smooth rocker, broad Road contaGRIP outsole; porous mesh upper with padded collar",
+        "logo": "Salomon S logo and wordmark on lateral side/heel",
+        "distinctive": "Non-plated daily trainer; Salomon branding and trail-derived outsole pattern distinguish it from Aero Glide GRVL sibling with more rugged upper/outsole"
+      },
+      "colorways": [
+        "Bluing/White/Black",
+        "White/White/Black",
+        "Butterfly/White/Black",
+        "White/Sunny Lime/Black"
+      ],
+      "sources": [
+        "https://runrepeat.com/salomon-aero-glide-4",
+        "https://www.doctorsofrunning.com/salomon-aero-glide-4-review-2026-2/",
+        "https://www.rtings.com/running-shoes/reviews/salomon/aero-glide-4"
+      ]
     }
   ]
 }
