@@ -1,23 +1,24 @@
-"""Swappable models: a shoe finder (boxes) and a brand namer (brand probabilities).
+"""Swappable models: a shoe finder (boxes) and a brand namer (brand per crop).
 
-Every backend takes RGB images as numpy arrays (H, W, 3, uint8), so the same
-pipeline runs photos and video frames, and any backend can be benchmarked
-against the same test set. Pick one by name:
+Every model takes RGB images as numpy arrays (H, W, 3, uint8), so the same
+pipeline runs photos and video frames, and `shoedet.benchmark` can score any of
+them on the same test set.
 
-    from shoedet.models import load_backend
-    finder, namer = load_backend("synthetic")
+    from shoedet.models import load_finder, load_namer, load_backend
+    finder = load_finder("grounding-dino")
+    namer = load_namer("claude")
+    finder, namer = load_backend("synthetic")   # a matched pair for shoedet.predict
 
-Backends:
-    synthetic   colour-blob toy for the synthetic test clip only (red = Nike,
-                white = Adidas). Proves the plumbing; useless on real footage.
-
-Planned: "zeroshot" (Grounding DINO + CLIP/SigLIP) and "trained" (RF-DETR +
-fine-tuned classifier). Register a new one with @register("name").
+Finders and namers are registered by import path and imported only when asked
+for, so heavy or differently licensed code (PyTorch models, Ultralytics YOLO,
+API SDKs) never loads with the core package.
 """
 
 from __future__ import annotations
 
-from typing import Callable, Protocol
+import importlib
+from dataclasses import dataclass, field
+from typing import Protocol
 
 import cv2
 import numpy as np
@@ -38,21 +39,72 @@ class BrandNamer(Protocol):
         """Return one {brand: probability} dict per RGB crop."""
 
 
-BACKENDS: dict[str, Callable[..., tuple[ShoeFinder, BrandNamer]]] = {}
+@dataclass
+class Naming:
+    """One crop's answer, with what it cost. Namers may offer name_shoes() returning these."""
+
+    brand: str
+    confidence: float
+    model: str | None = None
+    probs: dict[str, float] = field(default_factory=dict)
+    input_tokens: int = 0
+    output_tokens: int = 0
 
 
-def register(name: str):
-    def wrap(factory: Callable[..., tuple[ShoeFinder, BrandNamer]]):
-        BACKENDS[name] = factory
-        return factory
+def name_shoes(namer: BrandNamer, crops: list[np.ndarray]) -> list[Naming]:
+    """Use the namer's own name_shoes() if it has one, else derive it from name_brands()."""
+    if hasattr(namer, "name_shoes"):
+        return namer.name_shoes(crops)
+    out = []
+    for p in namer.name_brands(crops):
+        named = {k: v for k, v in p.items() if k != UNCLEAR}
+        if not named:
+            out.append(Naming(UNCLEAR, float(p.get(UNCLEAR, 1.0)), probs=p))
+        else:
+            brand = max(named, key=named.get)
+            out.append(Naming(brand, float(named[brand]), probs=p))
+    return out
 
-    return wrap
+
+# name -> "module:factory". Factories take keyword options (--opt name.key=value).
+FINDERS: dict[str, str] = {
+    "synthetic": "shoedet.models:ColorBlobFinder",
+    "rfdetr": "shoedet.adapters.local:RFDETRFinder",
+    "grounding-dino": "shoedet.adapters.local:GroundingDinoFinder",
+    "owlv2": "shoedet.adapters.local:Owlv2Finder",
+    "yolo": "shoedet.adapters.yolo:YoloFinder",  # AGPL-3.0, benchmark-only extra
+}
+NAMERS: dict[str, str] = {
+    "synthetic": "shoedet.models:ColorBrandNamer",
+    "shoe-classifier": "shoedet.adapters.local:TrainedShoeClassifier",
+    "claude": "shoedet.adapters.claude:ClaudeNamer",
+    "gpt": "shoedet.adapters.openai_gpt:GptNamer",
+    "gemini": "shoedet.adapters.gemini:GeminiNamer",
+}
+# Matched pairs for shoedet.predict.
+BACKENDS: dict[str, tuple[str, str]] = {"synthetic": ("synthetic", "synthetic")}
 
 
-def load_backend(name: str, **kwargs) -> tuple[ShoeFinder, BrandNamer]:
+def _load(registry: dict[str, str], kind: str, name: str, **options):
+    if name not in registry:
+        raise ValueError(f"unknown {kind} {name!r}; choose from {sorted(registry)}")
+    module, attr = registry[name].split(":")
+    return getattr(importlib.import_module(module), attr)(**options)
+
+
+def load_finder(name: str, **options) -> ShoeFinder:
+    return _load(FINDERS, "detector", name, **options)
+
+
+def load_namer(name: str, **options) -> BrandNamer:
+    return _load(NAMERS, "classifier", name, **options)
+
+
+def load_backend(name: str) -> tuple[ShoeFinder, BrandNamer]:
     if name not in BACKENDS:
         raise ValueError(f"unknown backend {name!r}; choose from {sorted(BACKENDS)}")
-    return BACKENDS[name](**kwargs)
+    finder, namer = BACKENDS[name]
+    return load_finder(finder), load_namer(namer)
 
 
 # --- synthetic: for scripts/make_synthetic_clip.py only -----------------------
@@ -78,9 +130,10 @@ class ColorBlobFinder:
 
 
 class ColorBrandNamer:
-    """Toy brand rule: mostly red is 'Nike', mostly white is 'Adidas'."""
+    """Toy rule: mostly red is the 'Nike Red Racer', mostly white the 'Adidas White Trainer'."""
 
     brands = ["Nike", "Adidas"]
+    MODELS = {"Nike": "Red Racer", "Adidas": "White Trainer"}
 
     def name_brands(self, crops: list[np.ndarray]) -> list[dict[str, float]]:
         out = []
@@ -95,7 +148,12 @@ class ColorBrandNamer:
                 out.append({"Nike": nike, "Adidas": 1.0 - nike})
         return out
 
-
-@register("synthetic")
-def _synthetic() -> tuple[ShoeFinder, BrandNamer]:
-    return ColorBlobFinder(), ColorBrandNamer()
+    def name_shoes(self, crops: list[np.ndarray]) -> list[Naming]:
+        out = []
+        for p in self.name_brands(crops):
+            if UNCLEAR in p:
+                out.append(Naming(UNCLEAR, 1.0, probs=p))
+            else:
+                brand = max(p, key=p.get)
+                out.append(Naming(brand, p[brand], self.MODELS[brand], p))
+        return out

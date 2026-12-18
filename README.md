@@ -44,6 +44,8 @@ trusting any number.
 | `shoedet.predict` | tested | Photo, folder or video in; shoes, brands and annotated copies out. Video shoes are tracked and brand-voted per track |
 | `shoedet.models` | tested | Swappable model backends behind one interface; only the `synthetic` toy backend so far |
 | `shoedet.track` | tested | Simple constant-velocity tracker that follows each shoe across video frames |
+| `shoedet.benchmark` | tested on synthetic data | Scores detectors and brand namers on a held-out labeled test set: mAP, brand/model top-1, macro F1, cost and speed, with 95% intervals. Plan: [docs/BENCHMARK.md](docs/BENCHMARK.md) |
+| `shoedet.adapters` | not run on real models | RF-DETR, Grounding DINO, OWLv2, YOLO (AGPL, benchmark-only extra), Claude, GPT, Gemini |
 | `shoedet.report` | tested | Joins runner brands to official results by bib; top brands by overall, gender, age group, finish-time band |
 | `shoedet.prelabel` | not run | Grounding DINO draft boxes as Label Studio predictions |
 | `shoedet.detect` | not run | RF-DETR fine-tuning and prediction |
@@ -56,7 +58,7 @@ cd shoe-detector
 python3 -m venv .venv && source .venv/bin/activate   # Python 3.10 or newer
 pip install -r requirements.txt
 pip install -e .
-pytest -q                                            # 20 tests, synthetic data only
+pytest -q                                            # 35 tests, synthetic data only
 ```
 
 Intel Macs: recent OpenCV has no prebuilt wheel there, and pip will try to compile it
@@ -95,6 +97,20 @@ track and its time span), plus annotated copies. Models are swappable backends
 (`--backend`), so each one can be benchmarked on the same test set. Today only the
 `synthetic` toy backend exists, for the test clip; `zeroshot` (Grounding DINO +
 CLIP/SigLIP) and `trained` (RF-DETR + fine-tuned classifier) come next.
+
+## Benchmark
+
+```bash
+python scripts/make_synthetic_testset.py data/testsets/synthetic     # toy test set
+python -m shoedet.benchmark data/testsets/synthetic/testset.json \
+    --detectors synthetic,grounding-dino,owlv2 --classifiers synthetic,claude \
+    --out runs/bench/demo
+```
+
+Optional extras: `.[ml]` for the local models, `.[frontier]` for Claude, GPT and
+Gemini (paid; they only run with `--allow-paid`), and `.[yolo-bench]` for
+Ultralytics YOLO, which is AGPL-3.0 and used as a benchmark reference only.
+See [docs/BENCHMARK.md](docs/BENCHMARK.md) for the test-set rules and metrics.
 
 ## Workflow
 
