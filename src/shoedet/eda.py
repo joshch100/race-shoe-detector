@@ -190,7 +190,8 @@ def otq_stats(rows: list[dict]) -> list[dict]:
 def _shade_windows(ax, top: float) -> None:
     for name, a, b in windows():
         ax.axvspan(a / 3600, b / 3600, color=BAND, zorder=0)
-        ax.text((a + b) / 7200, top, name, ha="center", va="bottom", color=INK2, fontsize=8)
+        # Right-aligned at the band's end, so a marker line just after a band doesn't cross its name.
+        ax.text(b / 3600, top, name, ha="right", va="bottom", color=INK2, fontsize=8)
 
 
 def fig_finishers_per_minute(rows: list[dict]):
@@ -202,7 +203,17 @@ def fig_finishers_per_minute(rows: list[dict]):
     ax.bar([m / 60 for m in mins], y, width=1 / 60 * 0.8, color=BLUE, linewidth=0)
     top = max(y) * 1.05
     _shade_windows(ax, top)
-    ax.set_ylim(0, top * 1.1)
+    # Goal times people race for, drawn where a runner hitting them exactly crosses the line (gun time).
+    otq = json.loads(OTQ_FILE.read_text())
+    # Staggered rows, each line stopping at its own label, so no line runs through a later label.
+    marks = [(sec(otq["M"]), f"OTQ men {otq['M'][:4]}", 1.36), (sec(otq["F"]), f"OTQ women {otq['F'][:4]}", 1.25),
+             (3 * 3600, "sub-3:00", 1.14)]
+    for gun_s, label, row in marks:
+        x = (GUN_CLOCK + gun_s) / 3600
+        ax.vlines(x, 0, top * row, color=INK, linewidth=0.9, linestyle=(0, (3, 3)), zorder=3)
+        ax.text(x + 0.015, top * row, label, ha="left", va="top", color=INK, fontsize=8)
+    ax.set_ylim(0, top * 1.38)
+    ax.set_yticks([t for t in ax.get_yticks() if t <= top])
     peak = max(mins, key=lambda m: counts.get(m, 0))
     ax.annotate(f"peak: {counts[peak]} in one minute ({peak // 60}:{peak % 60:02d})", (peak / 60, counts[peak]),
                 xytext=(peak / 60 + 0.35, counts[peak] * 0.98), color=INK, fontsize=9,
@@ -210,7 +221,8 @@ def fig_finishers_per_minute(rows: list[dict]):
     _hours(ax)
     ax.set_xlabel("Finish clock time (race started 7:00)")
     _style(ax, "Finishers per minute")
-    ax.set_title(f"{len(rows):,} finishers; shaded = the four test windows", loc="left", color=INK, fontsize=11)
+    ax.set_title(f"{len(rows):,} finishers; shaded = the four test windows, dashed = goal times (gun time)",
+                 loc="left", color=INK, fontsize=11)
     return fig
 
 
