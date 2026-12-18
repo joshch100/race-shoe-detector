@@ -37,6 +37,7 @@ trusting any number.
 
 | Module | Status | What it does |
 | --- | --- | --- |
+| `shoedet.sample` | tested on synthetic data | Pulls frames from named time windows of a local video (video or finish-clock time) for labeling. Plan: [docs/LABELING.md](docs/LABELING.md) |
 | `shoedet.extract` | tested | Samples frames from a local video at N fps, names them by timestamp |
 | `shoedet.crops` | tested | Cuts shoe crops from a Label Studio export, for brand labeling |
 | `shoedet.split` | tested | Splits a COCO export into train/valid/test by time block (RF-DETR layout) |
@@ -58,7 +59,7 @@ cd shoe-detector
 python3 -m venv .venv && source .venv/bin/activate   # Python 3.10 or newer
 pip install -r requirements.txt
 pip install -e .
-pytest -q                                            # 35 tests, synthetic data only
+pytest -q                                            # 48 tests, synthetic data only
 ```
 
 Intel Macs: recent OpenCV has no prebuilt wheel there, and pip will try to compile it

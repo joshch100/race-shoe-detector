@@ -32,3 +32,23 @@ label-studio-data/
 build/
 dist/
 .ipynb_checkpoints/
+
+# Footage, frames, crops and labels never go in git, even outside data/
+*.webm
+*.m4v
+*.mpg
+*.mpeg
+*.part
+*.ytdl
+frames/
+crops/
+testsets/
+labels/
+*.jpg
+*.jpeg
+*.png
+*.xlsx
+*.csv
+# Images we make ourselves for docs (never race footage) may be added here:
+!docs/images/
+!docs/images/**

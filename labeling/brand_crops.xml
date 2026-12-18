@@ -18,4 +18,6 @@
     <Choice value="Other" hotkey="9"/>
     <Choice value="Unclear" hotkey="0"/>
   </Choices>
+  <!-- Optional: the shoe model, only when you're sure (e.g. "Vaporfly 3"). -->
+  <TextArea name="model" toName="image" placeholder="Model, if sure (optional)" maxSubmissions="1" editable="true" rows="1"/>
 </View>
