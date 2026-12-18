@@ -1,0 +1,5 @@
+# Core: enough for frame extraction, cropping, splitting and tests (phase 0 to 1 prep)
+numpy>=1.26
+opencv-python-headless>=4.9
+pillow>=10.0
+pytest>=8.0

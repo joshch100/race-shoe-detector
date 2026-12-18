@@ -1,0 +1,17 @@
+<!--
+  Label Studio config, project 1: shoe boxes on full frames (phase 1).
+  Paste into Settings > Labeling Interface > Code.
+  Draw one box per visible shoe. Tick "partly hidden" when a leg or another
+  runner covers part of it, and "too blurry" when you can see it's a shoe but
+  nothing more. Those flags let you score the detector on clean shoes first.
+-->
+<View>
+  <Image name="image" value="$image" zoom="true" zoomControl="true" rotateControl="false"/>
+  <RectangleLabels name="label" toName="image" strokeWidth="2">
+    <Label value="shoe" background="#E4572E"/>
+  </RectangleLabels>
+  <Choices name="quality" toName="image" perRegion="true" choice="multiple" showInline="true">
+    <Choice value="partly hidden"/>
+    <Choice value="too blurry"/>
+  </Choices>
+</View>

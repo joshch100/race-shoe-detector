@@ -1,0 +1,34 @@
+# Race footage, frames and crops never go in git (see data/README.md)
+data/*
+!data/README.md
+runs/
+weights/
+*.pt
+*.pth
+*.onnx
+__pycache__/
+*.egg-info/
+.venv/
+.pytest_cache/
+.DS_Store
+
+# More model weights / checkpoints
+*.ckpt
+*.safetensors
+*.bin
+*.h5
+*.weights
+checkpoints/
+
+# Training data and labeling artifacts (also under data/)
+*.mp4
+*.mov
+*.avi
+*.mkv
+label-studio-data/
+*.sqlite3
+
+# Python / tooling
+build/
+dist/
+.ipynb_checkpoints/

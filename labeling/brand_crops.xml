@@ -1,0 +1,21 @@
+<!--
+  Label Studio config, project 2: brand of each cropped shoe (phase 2).
+  Import the crops made by `python -m shoedet.crops`. Use "Unclear" freely:
+  a wrong brand label hurts more than a missing one.
+  Keep the choice list in step with configs/brands.txt.
+-->
+<View>
+  <Image name="image" value="$image" zoom="true"/>
+  <Choices name="brand" toName="image" choice="single" showInline="true">
+    <Choice value="Nike" hotkey="1"/>
+    <Choice value="Adidas" hotkey="2"/>
+    <Choice value="Asics" hotkey="3"/>
+    <Choice value="Hoka" hotkey="4"/>
+    <Choice value="Saucony" hotkey="5"/>
+    <Choice value="Brooks" hotkey="6"/>
+    <Choice value="New Balance" hotkey="7"/>
+    <Choice value="On" hotkey="8"/>
+    <Choice value="Other" hotkey="9"/>
+    <Choice value="Unclear" hotkey="0"/>
+  </Choices>
+</View>
