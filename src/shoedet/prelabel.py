@@ -4,7 +4,15 @@
     python -m shoedet.prelabel data/frames data/labels/prelabels.json --limit 50
 
 Import prelabels.json into the shoe-box project; each frame opens with the draft
-boxes already drawn, and you only fix them. Not yet run: needs the model stack.
+boxes already drawn, and you only fix them.
+
+For the offline labeler (tools/pilot_labeler.html) write the test-set format instead,
+with every box marked as a draft to review:
+
+    python -m shoedet.prelabel data/muse/races data/muse/races_drafts.json --format labeler
+
+Drafts make labeling faster but can bias the test set toward the drafting model
+(see docs/RECOGNITION.md, "Honest evaluation"): label a share of frames from scratch.
 """
 
 from __future__ import annotations
@@ -87,6 +95,27 @@ def to_label_studio_tasks(drafts: dict[Path, list[Box]], url_prefix: str) -> lis
     return tasks
 
 
+def to_labeler_json(drafts: dict[Path, list[Box]], name: str, race: str, camera: str) -> dict:
+    """Drafts in the test-set format, every box marked draft for the offline labeler.
+
+    The labeler refuses to save while any draft is unreviewed, so an unchecked model
+    box can never become ground truth. File names are relative to the frames folder.
+    """
+    if not drafts:
+        raise ValueError("no frames")
+    folder = next(iter(drafts)).parent
+    images = []
+    for path, boxes in sorted(drafts.items()):
+        shoes = [
+            {"box": [round(v, 1) for v in (b.x1, b.y1, b.x2, b.y2)], "brand": None, "model": None,
+             "draft": True, "score": round(b.score, 3)}
+            for b in sorted(boxes, key=lambda b: (b.x1, b.y1))
+        ]
+        images.append({"file": path.relative_to(folder).as_posix(), "shoes": shoes})
+    return {"name": name, "race": race, "camera": camera, "images_dir": folder.name,
+            "drafted_with": MODEL_ID, "images": images}
+
+
 def main(argv: list[str] | None = None) -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("frames_dir")
@@ -98,10 +127,19 @@ def main(argv: list[str] | None = None) -> None:
         default="/data/local-files/?d=frames/",
         help="how Label Studio should find the frames (see README, local storage)",
     )
+    p.add_argument("--format", choices=["label-studio", "labeler"], default="label-studio",
+                   help="label-studio: predictions to import; labeler: drafts for tools/pilot_labeler.html")
+    p.add_argument("--name", default="drafts", help="labeler format: test set name")
+    p.add_argument("--race", default="", help="labeler format: race name")
+    p.add_argument("--camera", default="", help="labeler format: camera")
     args = p.parse_args(argv)
     paths = sorted(Path(args.frames_dir).glob("*.jpg"))[: args.limit]
     drafts = draft_boxes(paths, args.box_threshold)
-    Path(args.out_json).write_text(json.dumps(to_label_studio_tasks(drafts, args.url_prefix), indent=2))
+    if args.format == "labeler":
+        out = to_labeler_json(drafts, args.name, args.race, args.camera)
+    else:
+        out = to_label_studio_tasks(drafts, args.url_prefix)
+    Path(args.out_json).write_text(json.dumps(out, indent=1))
     print(f"drafted {sum(map(len, drafts.values()))} boxes on {len(drafts)} frames")
 
 

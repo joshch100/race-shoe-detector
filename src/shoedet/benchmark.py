@@ -70,6 +70,9 @@ def load_testset(path: str | Path) -> TestSet:
     path = Path(path)
     data = json.loads(path.read_text())
     root = path.parent / data.get("images_dir", ".")
+    unreviewed = sum(1 for im in data["images"] for s in im.get("shoes", []) if s.get("draft"))
+    if unreviewed:
+        raise ValueError(f"{path}: {unreviewed} draft boxes were never reviewed; finish them in the labeler first")
     images = []
     for im in data["images"]:
         shoes = [LabeledShoe(tuple(map(float, s["box"])), s.get("brand"), s.get("model") or None, bool(s.get("ignore", False)))

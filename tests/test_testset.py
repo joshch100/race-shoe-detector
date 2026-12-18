@@ -112,3 +112,28 @@ def test_cli(labeled):
     (tmp / "c.json").write_text(json.dumps(brands))
     main([str(tmp / "b.json"), str(tmp / "c.json"), str(frames), str(crops_csv), str(tmp / "ts.json"), "--name", "n"])
     assert json.loads((tmp / "ts.json").read_text())["name"] == "n"
+
+
+def test_prelabel_labeler_format(tmp_path):
+    from shoedet.boxes import Box
+    from shoedet.prelabel import to_labeler_json
+
+    frames = tmp_path / "races"
+    drafts = {frames / "b.jpg": [Box(50, 60, 90, 80, score=0.41), Box(10, 20, 30, 40, score=0.62)],
+              frames / "a.jpg": []}
+    out = to_labeler_json(drafts, "races-v1", "various", "photos")
+    assert out["images_dir"] == "races" and [i["file"] for i in out["images"]] == ["a.jpg", "b.jpg"]
+    shoes = out["images"][1]["shoes"]
+    assert [s["box"] for s in shoes] == [[10, 20, 30, 40], [50, 60, 90, 80]]
+    assert all(s["draft"] and s["brand"] is None for s in shoes)
+
+
+def test_benchmark_rejects_unreviewed_drafts(tmp_path):
+    import json
+    import pytest
+    from shoedet.benchmark import load_testset
+
+    p = tmp_path / "t.json"
+    p.write_text(json.dumps({"images": [{"file": "a.jpg", "shoes": [{"box": [0, 0, 20, 20], "brand": None, "draft": True}]}]}))
+    with pytest.raises(ValueError, match="never reviewed"):
+        load_testset(p)

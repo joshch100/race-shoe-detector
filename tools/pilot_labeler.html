@@ -7,6 +7,9 @@
   A small offline labeler for the pilot: open this file in a browser, pick the
   frames folder, draw a box around each shoe, set its brand and model, then
   "Save testset.json". Nothing is uploaded: the page has no network code.
+  To resume, or to start from draft boxes (python -m shoedet.prelabel ... --format
+  labeler), load that JSON in step 2. Drafts are dashed; a draft counts as reviewed
+  once you give it a brand (or Unclear) or delete it, and saving waits until all are.
   Save the JSON next to the frames folder (data/pilot/testset.json beside
   data/pilot/frames/), because images_dir is written as the folder's name.
 -->
@@ -27,9 +30,11 @@
 <body>
 <div id="side">
   <p><b>1.</b> Frames folder: <input type="file" id="pick" webkitdirectory multiple></p>
+  <p><b>2.</b> Boxes to start from (optional): <input type="file" id="loadjson" accept=".json"></p>
   <p class="muted">Drag on the image to draw a box. Keys: ← → change frame, Delete removes the selected box,
     1-9 / q-r / 0 set the selected box's brand, as in Label Studio.</p>
   <label>Test set name <input type="text" id="name" value="pilot-phone-v1"></label>
+  <label>Race <input type="text" id="race" value="pilot"></label>
   <label>Camera <input type="text" id="camera" value="phone"></label>
   <div id="shoes"></div>
   <p><button id="save">Save testset.json</button></p>
@@ -54,6 +59,17 @@ document.getElementById("pick").onchange = e => {
   folder = frames[0].webkitRelativePath.split("/")[0];
   idx = 0; show();
 };
+document.getElementById("loadjson").onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  const data = JSON.parse(await f.text());
+  for (const k of ["name", "race", "camera"]) if (data[k]) document.getElementById(k).value = data[k];
+  let n = 0;
+  for (const im of data.images || []) {
+    labels[im.file] = (im.shoes || []).map(s => ({ box: s.box, brand: s.brand || "", model: s.model || "",
+      hidden: !!s.partly_hidden, blurry: !!s.ignore, draft: !!s.draft, score: s.score })); n += labels[im.file].length;
+  }
+  alert(`Loaded ${n} boxes on ${(data.images || []).length} frames`); if (frames.length) show();
+};
 const rel = f => f.webkitRelativePath.split("/").slice(1).join("/");
 const cur = () => (labels[rel(frames[idx])] ??= []);
 
@@ -69,8 +85,10 @@ function show() {
 function draw() {
   ctx.drawImage(img, 0, 0, cv.width, cv.height);
   cur().forEach((s, i) => { const [a, b, c, d] = s.box.map(v => v * scale);
-    ctx.strokeStyle = i === sel ? "#e4572e" : "#4cc9f0"; ctx.lineWidth = 2; ctx.strokeRect(a, b, c - a, d - b);
-    ctx.fillStyle = ctx.strokeStyle; ctx.font = "12px sans-serif"; ctx.fillText(`${i + 1} ${s.brand || "?"}`, a, b - 3); });
+    ctx.strokeStyle = i === sel ? "#e4572e" : s.draft ? "#ffd166" : "#4cc9f0"; ctx.lineWidth = 2;
+    ctx.setLineDash(s.draft ? [5, 4] : []); ctx.strokeRect(a, b, c - a, d - b); ctx.setLineDash([]);
+    ctx.fillStyle = ctx.strokeStyle; ctx.font = "12px sans-serif";
+    ctx.fillText(`${i + 1} ${s.brand || (s.draft ? "draft " + (s.score ?? "") : "?")}`, a, b - 3); });
   if (drag && drag.x2 !== undefined) { ctx.strokeStyle = "#fff"; ctx.strokeRect(drag.x, drag.y, drag.x2 - drag.x, drag.y2 - drag.y); }
   stats();
 }
@@ -84,7 +102,7 @@ function list() {
       <label><input type="checkbox" ${s.hidden ? "checked" : ""}> partly hidden</label>
       <label><input type="checkbox" ${s.blurry ? "checked" : ""}> too blurry</label>`;
     const [brand] = d.getElementsByTagName("select"), [model, hid, blur] = d.getElementsByTagName("input");
-    brand.onchange = () => { s.brand = brand.value; draw(); };
+    brand.onchange = () => { s.brand = brand.value; if (s.brand) s.draft = false; draw(); };
     model.oninput = () => { s.model = model.value; };
     hid.onchange = () => { s.hidden = hid.checked; }; blur.onchange = () => { s.blurry = blur.checked; };
     d.onclick = () => { if (sel !== i) { sel = i; draw(); list(); } };
@@ -94,7 +112,7 @@ function list() {
 function stats() {
   const all = Object.values(labels).flat();
   document.getElementById("stats").textContent =
-    `${Object.keys(labels).filter(k => labels[k].length).length} frames with boxes, ${all.length} shoes, ${all.filter(s => s.brand).length} with a brand`;
+    `${Object.keys(labels).filter(k => labels[k].length).length} frames with boxes, ${all.length} shoes, ${all.filter(s => s.brand).length} with a brand, ${all.filter(s => s.draft).length} drafts to review`;
 }
 const pt = e => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
 cv.onmousedown = e => { const [x, y] = pt(e); drag = { x, y }; };
@@ -105,7 +123,7 @@ cv.onmouseup = e => {
     sel = cur().findIndex(s => { const [a, b, c, d] = s.box.map(v => v * scale); return x >= a && x <= c && y >= b && y <= d; });
   } else {
     const b = [Math.min(x, x2), Math.min(y, y2), Math.max(x, x2), Math.max(y, y2)].map(v => Math.round(v / scale * 10) / 10);
-    cur().push({ box: b, brand: "", model: "", hidden: false, blurry: false }); sel = cur().length - 1;
+    cur().push({ box: b, brand: "", model: "", hidden: false, blurry: false, draft: false }); sel = cur().length - 1;
   }
   draw(); list();
 };
@@ -114,21 +132,23 @@ document.onkeydown = e => {
   if (e.key === "ArrowRight" && idx < frames.length - 1) { idx++; show(); }
   else if (e.key === "ArrowLeft" && idx > 0) { idx--; show(); }
   else if ((e.key === "Delete" || e.key === "Backspace") && sel >= 0) { cur().splice(sel, 1); sel = -1; draw(); list(); }
-  else if (sel >= 0 && KEYS.includes(e.key)) { cur()[sel].brand = BRANDS[KEYS.indexOf(e.key)]; draw(); list(); }
+  else if (sel >= 0 && KEYS.includes(e.key)) { cur()[sel].brand = BRANDS[KEYS.indexOf(e.key)]; cur()[sel].draft = false; draw(); list(); }
 };
 document.getElementById("prev").onclick = () => { if (idx > 0) { idx--; show(); } };
 document.getElementById("next").onclick = () => { if (idx < frames.length - 1) { idx++; show(); } };
 document.getElementById("save").onclick = () => {
+  const left = frames.flatMap(f => (labels[rel(f)] || []).filter(s => s.draft).map(() => rel(f)));
+  if (left.length) return alert(`${left.length} draft boxes still to review (first: ${left[0]}). Give each a brand, Unclear, or delete it.`);
   const images = frames.map(f => {
     const shoes = (labels[rel(f)] || []).map(s => {
-      const o = { box: s.box, brand: s.brand || null, model: s.model.trim() || null };
+      const o = { box: s.box, brand: s.brand || null, model: (s.model || "").trim() || null };
       if (s.blurry || Math.min(s.box[2] - s.box[0], s.box[3] - s.box[1]) < 12) o.ignore = true;
       if (s.hidden) o.partly_hidden = true;
       return o; });
     const m = f.name.match(/_t(\d+(?:\.\d+)?)\./), o = { file: rel(f), shoes };
     if (m) o.time_s = parseFloat(m[1]);
     return o; });
-  const data = { name: document.getElementById("name").value, race: "pilot", camera: document.getElementById("camera").value,
+  const data = { name: document.getElementById("name").value, race: document.getElementById("race").value, camera: document.getElementById("camera").value,
                  images_dir: folder, labeled_with: "tools/pilot_labeler.html", images };
   const a = document.createElement("a");
   a.href = URL.createObjectURL(new Blob([JSON.stringify(data, null, 1)], { type: "application/json" }));
