@@ -51,6 +51,7 @@ trusting any number.
 | `shoedet.link` | tested on synthetic data | Links shoe tracks to runners by finish time, and measures how often a time names one runner |
 | `shoedet.testset` | tested on hand-built exports | Builds the benchmark's testset.json from the two Label Studio exports |
 | `shoedet.catalog` | tested | Brand list and shoe-model catalog (configs/shoe_models.json) with aliases |
+| `shoedet.eda` | tested | Aggregate-only exploration of official results; see [notebooks/02_cim_results_eda.ipynb](notebooks/02_cim_results_eda.ipynb) |
 | `shoedet.report` | tested | Joins runner brands to official results by bib; top brands by overall, gender, age group, finish-time band |
 | `shoedet.prelabel` | not run | Grounding DINO draft boxes as Label Studio predictions |
 | `shoedet.detect` | not run | RF-DETR fine-tuning and prediction |
@@ -63,7 +64,7 @@ cd shoe-detector
 python3 -m venv .venv && source .venv/bin/activate   # Python 3.10 or newer
 pip install -r requirements.txt
 pip install -e .
-pytest -q                                            # 69 tests, synthetic data only
+pytest -q                                            # 72 tests, synthetic data only
 ```
 
 Intel Macs: recent OpenCV has no prebuilt wheel there, and pip will try to compile it
