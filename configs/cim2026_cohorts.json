@@ -1,0 +1,12 @@
+{
+  "race": "CIM 2026",
+  "camera": "finish-line stream",
+  "time_base": "clock",
+  "video_start_clock": null,
+  "fps": 1,
+  "note": "First cohort to process end to end (detect, name, link, report), before the whole stream. Clock time at the finish; race start 07:00:00. It contains test window w1_elite (09:08:00 to 09:13:00): frames from that window are test data and are never trained on. Counts from the official results.",
+  "windows": [
+    {"name": "elite_otq", "start": "09:08:00", "end": "09:40:00", "finishers": 618,
+     "why": "lead men and women plus both Olympic Trials qualifier packs: every runner under 2:16 (men, 81) and 2:37 (women, 65)"}
+  ]
+}

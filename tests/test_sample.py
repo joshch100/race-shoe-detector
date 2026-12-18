@@ -102,3 +102,15 @@ def test_cli_count_spreads_frames_over_the_video(clip, tmp_path):
     assert all(r["frame"].startswith("all/") for r in rows)
     with pytest.raises(SystemExit):
         main([str(clip), str(out), "--count", "5", "--window", "a=0-1"])
+
+
+def test_cim_cohort_config_is_valid_and_covers_the_elite_test_window():
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1]
+    cohort = json.loads((root / "configs" / "cim2026_cohorts.json").read_text())
+    [w] = resolve_windows(cohort["windows"], cohort["time_base"], "09:05:11")
+    tests = json.loads((root / "configs" / "cim2026_windows.json").read_text())
+    elite = resolve_windows(tests["windows"], tests["time_base"], "09:05:11")[0]
+    assert w.name == "elite_otq" and w.end_s - w.start_s == 32 * 60
+    assert w.start_s <= elite.start_s and elite.end_s <= w.end_s  # documented overlap: test frames never trained on

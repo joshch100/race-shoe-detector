@@ -27,6 +27,31 @@ file:** find a finisher whose gun time is known (the leader crossed at 2:08:37,
 clock 09:08:37), note the video time, and set
 `video_start_clock = 09:08:37 - that video time`.
 
+## 1b. First cohort: elites and Olympic Trials qualifiers
+
+The stream is 4.5 hours, so the first end-to-end run uses one slice of it:
+**09:08:00 to 09:40:00** on the finish clock (gun times 2:08 to 2:40), in
+[`configs/cim2026_cohorts.json`](../configs/cim2026_cohorts.json).
+
+- **618 finishers** (518 men, 99 women), including every man under the 2:16
+  Olympic Trials standard (81) and every woman under 2:37 (65).
+- About 30 minutes of video, roughly 1 to 2 GB at 1080p: a sensible first
+  segment to ask SRA for.
+- Few runners at a time and clean views, and finish times often identify the
+  runner (72% within ±1 s in the elite window), so linking mostly works
+  without bib reading.
+- Almost all super shoes: the first story is "what the fastest 600 runners at
+  CIM wore", with the OTQ packs as the highlight.
+
+```bash
+python -m shoedet.sample <video> data/frames/cim2026_elite_otq \
+    --windows configs/cim2026_cohorts.json --video-start-clock <hh:mm:ss>
+```
+
+It sits inside the test plan: test window `w1_elite` (09:08 to 09:13) is part
+of the cohort. Frames from that window are test data only. Running the
+detector over the whole cohort for the report is fine; training on it is not.
+
 ## 2. Frames per window
 
 - Sample **one frame every 4 seconds**: 75 frames per window, 300 in all.
