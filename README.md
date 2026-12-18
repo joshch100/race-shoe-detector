@@ -7,6 +7,32 @@ brand classifier are written but not yet run.
 
 Plan: see the "Race shoe detector: starter plan" doc.
 
+## Goal and pipeline
+
+Take a long race video (or photos), say which brand each runner wore, link runners to
+the official results, and report the most popular shoes by gender, age group and finish
+time (for example sub 3:00). Aggregate stats only.
+
+```
+video/photos -> frames -> shoe boxes -> brand per crop -> vote per runner ----+
+                  |                                                           +-> join on bib -> stats
+                  +-> runner tracks -> bib number (OCR) -----------------------+
+```
+
+| Stage | Status |
+| --- | --- |
+| Frames, shoe labeling, shoe detector | built; detector not trained yet |
+| Brand classifier and per-runner vote | vote built; classifier is phase 2 |
+| Runner tracking and bib OCR (the link to a person) | not started, phase 3 |
+| Join to results and brand stats | built (`shoedet.report`), needs `runner_shoes.csv` from the stages above |
+
+Footage matters more than model choice. A fixed camera at the finish line, where runners
+come at the lens one at a time with bibs visible, can work end to end. A broadcast feed
+mostly follows the leaders, so it covers few runners, and logos on shoes are often too
+small to read. Expect many runners to come out "Unclear"; the report shows coverage
+beside every share so that isn't hidden. Measure accuracy on a labeled test set before
+trusting any number.
+
 ## What works today
 
 | Module | Status | What it does |
@@ -15,6 +41,7 @@ Plan: see the "Race shoe detector: starter plan" doc.
 | `shoedet.crops` | tested | Cuts shoe crops from a Label Studio export, for brand labeling |
 | `shoedet.split` | tested | Splits a COCO export into train/valid/test by time block (RF-DETR layout) |
 | `shoedet.classify.vote` | tested | Turns many per-crop guesses on one runner into one brand or "Unclear" |
+| `shoedet.report` | tested | Joins runner brands to official results by bib; top brands by overall, gender, age group, finish-time band |
 | `shoedet.prelabel` | not run | Grounding DINO draft boxes as Label Studio predictions |
 | `shoedet.detect` | not run | RF-DETR fine-tuning and prediction |
 | `shoedet.classify.BrandClassifier` | stub | Phase 2 |
@@ -26,7 +53,7 @@ cd shoe-detector
 python3 -m venv .venv && source .venv/bin/activate   # Python 3.10 or newer
 pip install -r requirements.txt
 pip install -e .
-pytest -q                                            # 8 tests on a 3-second synthetic clip
+pytest -q                                            # 13 tests, synthetic data only
 ```
 
 Intel Macs: recent OpenCV has no prebuilt wheel there, and pip will try to compile it
@@ -82,7 +109,8 @@ python -m shoedet.extract data/raw/synthetic.mp4 data/frames --fps 5
 ```
 configs/brands.txt        brand list (keep in step with labeling/brand_crops.xml)
 labeling/                 Label Studio configs for shoe boxes and brand crops
-src/shoedet/              pipeline modules, one per stage
+src/shoedet/              pipeline modules, one per stage (report.py = results join and stats)
+notebooks/                exploration only; imports from the package
 scripts/                  helpers (synthetic test clip)
 tests/                    pytest suite, synthetic data only
 data/                     gitignored: raw video, frames, crops, splits
