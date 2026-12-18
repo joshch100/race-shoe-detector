@@ -80,8 +80,10 @@ In order, and why:
 
 1. **Boxes on the 200 race photos**, starting from Grounding DINO drafts
    (`python -m shoedet.prelabel ... --format labeler`, then fix them in
-   `tools/pilot_labeler.html`). Many of these photos show no shoes at all
-   (portraits, crowds); those stay in as empty frames, which test false alarms.
+   `tools/pilot_labeler.html`). Nearly every photo shows shoes (draft boxes on
+   199 of 200, median 2.5 per photo), and they're large: a median shorter side
+   of about 59 px, likely bigger than on a finish-line stream. Report detection
+   scores by shoe size, so this easier set doesn't flatter the detectors.
 2. **Brand on every box** you can read, `Unclear` otherwise. This is quick:
    hotkeys, about 2 to 3 seconds a shoe.
 3. **Model only when you're sure** (photos from before about 2020 predate every catalog model, so they get brand only): printed on the shoe, an unmistakable
