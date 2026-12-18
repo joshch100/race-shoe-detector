@@ -1,94 +1,472 @@
 {
   "_note": "Racing and fast-training shoes likely at a 2025-2026 marathon finish, one canonical name per model, with aliases people write. A starting list from memory (up to mid-2026): check names and add new releases before labeling. Labelers type the canonical name; aliases are mapped to it when the test set is built. category: super = carbon-plated racer, plated = plated trainer/racer, trainer = daily or tempo shoe.",
   "Nike": [
-    {"name": "Vaporfly 3", "aliases": ["Vaporfly Next% 3", "VF3"], "category": "super"},
-    {"name": "Vaporfly 4", "aliases": ["VF4"], "category": "super"},
-    {"name": "Alphafly 3", "aliases": ["Alphafly Next% 3", "AF3"], "category": "super"},
-    {"name": "Streakfly 2", "aliases": [], "category": "plated"},
-    {"name": "Zoom Fly 6", "aliases": ["Zoomfly 6"], "category": "plated"},
-    {"name": "Pegasus Plus", "aliases": ["Peg Plus"], "category": "trainer"},
-    {"name": "Pegasus 41", "aliases": ["Peg 41"], "category": "trainer"},
-    {"name": "Pegasus 42", "aliases": ["Peg 42"], "category": "trainer"},
-    {"name": "Vomero 18", "aliases": [], "category": "trainer"},
-    {"name": "Vomero Plus", "aliases": [], "category": "trainer"}
+    {
+      "name": "Vaporfly 3",
+      "aliases": [
+        "Vaporfly Next% 3",
+        "VF3"
+      ],
+      "category": "super"
+    },
+    {
+      "name": "Vaporfly 4",
+      "aliases": [
+        "VF4"
+      ],
+      "category": "super"
+    },
+    {
+      "name": "Alphafly 3",
+      "aliases": [
+        "Alphafly Next% 3",
+        "AF3"
+      ],
+      "category": "super"
+    },
+    {
+      "name": "Streakfly 2",
+      "aliases": [],
+      "category": "plated"
+    },
+    {
+      "name": "Zoom Fly 6",
+      "aliases": [
+        "Zoomfly 6"
+      ],
+      "category": "plated"
+    },
+    {
+      "name": "Pegasus Plus",
+      "aliases": [
+        "Peg Plus"
+      ],
+      "category": "trainer"
+    },
+    {
+      "name": "Pegasus 41",
+      "aliases": [
+        "Peg 41"
+      ],
+      "category": "trainer"
+    },
+    {
+      "name": "Pegasus 42",
+      "aliases": [
+        "Peg 42"
+      ],
+      "category": "trainer"
+    },
+    {
+      "name": "Vomero 18",
+      "aliases": [],
+      "category": "trainer"
+    },
+    {
+      "name": "Vomero Plus",
+      "aliases": [],
+      "category": "trainer"
+    },
+    {
+      "name": "Structure Plus",
+      "aliases": [],
+      "category": "trainer"
+    }
   ],
   "Adidas": [
-    {"name": "Adios Pro 3", "aliases": ["Adizero Adios Pro 3", "AP3"], "category": "super"},
-    {"name": "Adios Pro 4", "aliases": ["Adizero Adios Pro 4", "AP4"], "category": "super"},
-    {"name": "Adios Pro Evo 1", "aliases": ["Adizero Adios Pro Evo 1", "Evo 1"], "category": "super"},
-    {"name": "Adios Pro Evo 2", "aliases": ["Adizero Adios Pro Evo 2", "Evo 2"], "category": "super"},
-    {"name": "Takumi Sen 10", "aliases": ["Adizero Takumi Sen 10"], "category": "plated"},
-    {"name": "Takumi Sen 11", "aliases": ["Adizero Takumi Sen 11"], "category": "plated"},
-    {"name": "Boston 12", "aliases": ["Adizero Boston 12"], "category": "plated"},
-    {"name": "Boston 13", "aliases": ["Adizero Boston 13"], "category": "plated"},
-    {"name": "Evo SL", "aliases": ["Adizero Evo SL"], "category": "trainer"},
-    {"name": "Adizero SL2", "aliases": ["SL2"], "category": "trainer"}
+    {
+      "name": "Adios Pro 3",
+      "aliases": [
+        "Adizero Adios Pro 3",
+        "AP3"
+      ],
+      "category": "super"
+    },
+    {
+      "name": "Adios Pro 4",
+      "aliases": [
+        "Adizero Adios Pro 4",
+        "AP4"
+      ],
+      "category": "super"
+    },
+    {
+      "name": "Adios Pro Evo 1",
+      "aliases": [
+        "Adizero Adios Pro Evo 1",
+        "Evo 1"
+      ],
+      "category": "super"
+    },
+    {
+      "name": "Adios Pro Evo 2",
+      "aliases": [
+        "Adizero Adios Pro Evo 2",
+        "Evo 2"
+      ],
+      "category": "super"
+    },
+    {
+      "name": "Takumi Sen 10",
+      "aliases": [
+        "Adizero Takumi Sen 10"
+      ],
+      "category": "plated"
+    },
+    {
+      "name": "Takumi Sen 11",
+      "aliases": [
+        "Adizero Takumi Sen 11"
+      ],
+      "category": "plated"
+    },
+    {
+      "name": "Boston 12",
+      "aliases": [
+        "Adizero Boston 12"
+      ],
+      "category": "plated"
+    },
+    {
+      "name": "Boston 13",
+      "aliases": [
+        "Adizero Boston 13"
+      ],
+      "category": "plated"
+    },
+    {
+      "name": "Evo SL",
+      "aliases": [
+        "Adizero Evo SL"
+      ],
+      "category": "trainer"
+    },
+    {
+      "name": "Adizero SL2",
+      "aliases": [
+        "SL2"
+      ],
+      "category": "trainer"
+    }
   ],
   "Asics": [
-    {"name": "Metaspeed Sky Paris", "aliases": ["Metaspeed Sky+ Paris"], "category": "super"},
-    {"name": "Metaspeed Edge Paris", "aliases": ["Metaspeed Edge+ Paris"], "category": "super"},
-    {"name": "Metaspeed Sky Tokyo", "aliases": [], "category": "super"},
-    {"name": "Metaspeed Edge Tokyo", "aliases": [], "category": "super"},
-    {"name": "Metaspeed Ray", "aliases": [], "category": "super"},
-    {"name": "Magic Speed 4", "aliases": ["Magicspeed 4"], "category": "plated"},
-    {"name": "Superblast 2", "aliases": [], "category": "trainer"},
-    {"name": "Novablast 5", "aliases": [], "category": "trainer"}
+    {
+      "name": "Metaspeed Sky Paris",
+      "aliases": [
+        "Metaspeed Sky+ Paris"
+      ],
+      "category": "super"
+    },
+    {
+      "name": "Metaspeed Edge Paris",
+      "aliases": [
+        "Metaspeed Edge+ Paris"
+      ],
+      "category": "super"
+    },
+    {
+      "name": "Metaspeed Sky Tokyo",
+      "aliases": [],
+      "category": "super"
+    },
+    {
+      "name": "Metaspeed Edge Tokyo",
+      "aliases": [],
+      "category": "super"
+    },
+    {
+      "name": "Metaspeed Ray",
+      "aliases": [],
+      "category": "super"
+    },
+    {
+      "name": "Magic Speed 4",
+      "aliases": [
+        "Magicspeed 4"
+      ],
+      "category": "plated"
+    },
+    {
+      "name": "Superblast 2",
+      "aliases": [],
+      "category": "trainer"
+    },
+    {
+      "name": "Novablast 5",
+      "aliases": [],
+      "category": "trainer"
+    }
   ],
   "Hoka": [
-    {"name": "Rocket X 2", "aliases": ["RocketX 2"], "category": "super"},
-    {"name": "Cielo X1 2.0", "aliases": ["Cielo X1 2"], "category": "super"},
-    {"name": "Cielo X1 3.0", "aliases": ["Cielo X1 3"], "category": "super"},
-    {"name": "Mach X 2", "aliases": ["MachX 2"], "category": "plated"},
-    {"name": "Mach 6", "aliases": [], "category": "trainer"},
-    {"name": "Clifton 9", "aliases": [], "category": "trainer"},
-    {"name": "Clifton 10", "aliases": [], "category": "trainer"}
+    {
+      "name": "Rocket X 2",
+      "aliases": [
+        "RocketX 2"
+      ],
+      "category": "super"
+    },
+    {
+      "name": "Cielo X1 2.0",
+      "aliases": [
+        "Cielo X1 2"
+      ],
+      "category": "super"
+    },
+    {
+      "name": "Cielo X1 3.0",
+      "aliases": [
+        "Cielo X1 3"
+      ],
+      "category": "super"
+    },
+    {
+      "name": "Mach X 2",
+      "aliases": [
+        "MachX 2"
+      ],
+      "category": "plated"
+    },
+    {
+      "name": "Mach 6",
+      "aliases": [],
+      "category": "trainer"
+    },
+    {
+      "name": "Clifton 9",
+      "aliases": [],
+      "category": "trainer"
+    },
+    {
+      "name": "Clifton 10",
+      "aliases": [],
+      "category": "trainer"
+    }
   ],
   "Saucony": [
-    {"name": "Endorphin Elite", "aliases": [], "category": "super"},
-    {"name": "Endorphin Elite 2", "aliases": [], "category": "super"},
-    {"name": "Endorphin Pro 4", "aliases": [], "category": "super"},
-    {"name": "Endorphin Speed 4", "aliases": [], "category": "plated"},
-    {"name": "Endorphin Speed 5", "aliases": [], "category": "plated"}
+    {
+      "name": "Endorphin Elite",
+      "aliases": [],
+      "category": "super"
+    },
+    {
+      "name": "Endorphin Elite 2",
+      "aliases": [],
+      "category": "super"
+    },
+    {
+      "name": "Endorphin Pro 4",
+      "aliases": [],
+      "category": "super"
+    },
+    {
+      "name": "Endorphin Speed 4",
+      "aliases": [],
+      "category": "plated"
+    },
+    {
+      "name": "Endorphin Speed 5",
+      "aliases": [],
+      "category": "plated"
+    }
   ],
   "Brooks": [
-    {"name": "Hyperion Elite 4", "aliases": [], "category": "super"},
-    {"name": "Hyperion Elite 5", "aliases": [], "category": "super"},
-    {"name": "Hyperion Max 2", "aliases": [], "category": "plated"},
-    {"name": "Glycerin Max", "aliases": [], "category": "trainer"}
+    {
+      "name": "Hyperion Elite 4",
+      "aliases": [],
+      "category": "super"
+    },
+    {
+      "name": "Hyperion Elite 5",
+      "aliases": [],
+      "category": "super"
+    },
+    {
+      "name": "Hyperion Max 2",
+      "aliases": [],
+      "category": "plated"
+    },
+    {
+      "name": "Glycerin Max",
+      "aliases": [],
+      "category": "trainer"
+    }
   ],
   "New Balance": [
-    {"name": "SC Elite v4", "aliases": ["FuelCell SuperComp Elite v4", "SuperComp Elite v4"], "category": "super"},
-    {"name": "SC Elite v5", "aliases": ["FuelCell SuperComp Elite v5", "SuperComp Elite v5"], "category": "super"},
-    {"name": "SC Pacer v2", "aliases": ["FuelCell SuperComp Pacer v2"], "category": "super"},
-    {"name": "SC Trainer v3", "aliases": ["FuelCell SuperComp Trainer v3"], "category": "plated"},
-    {"name": "Rebel v4", "aliases": ["FuelCell Rebel v4"], "category": "trainer"},
-    {"name": "Rebel v5", "aliases": ["FuelCell Rebel v5"], "category": "trainer"}
+    {
+      "name": "SC Elite v4",
+      "aliases": [
+        "FuelCell SuperComp Elite v4",
+        "SuperComp Elite v4"
+      ],
+      "category": "super"
+    },
+    {
+      "name": "SC Elite v5",
+      "aliases": [
+        "FuelCell SuperComp Elite v5",
+        "SuperComp Elite v5"
+      ],
+      "category": "super"
+    },
+    {
+      "name": "SC Pacer v2",
+      "aliases": [
+        "FuelCell SuperComp Pacer v2"
+      ],
+      "category": "super"
+    },
+    {
+      "name": "SC Trainer v3",
+      "aliases": [
+        "FuelCell SuperComp Trainer v3"
+      ],
+      "category": "plated"
+    },
+    {
+      "name": "Rebel v4",
+      "aliases": [
+        "FuelCell Rebel v4"
+      ],
+      "category": "trainer"
+    },
+    {
+      "name": "Rebel v5",
+      "aliases": [
+        "FuelCell Rebel v5"
+      ],
+      "category": "trainer"
+    }
   ],
   "On": [
-    {"name": "Cloudboom Echo 3", "aliases": [], "category": "super"},
-    {"name": "Cloudboom Strike", "aliases": [], "category": "super"},
-    {"name": "Cloudboom Max", "aliases": [], "category": "plated"},
-    {"name": "Cloudmonster Hyper", "aliases": [], "category": "trainer"}
+    {
+      "name": "Cloudboom Echo 3",
+      "aliases": [],
+      "category": "super"
+    },
+    {
+      "name": "Cloudboom Strike",
+      "aliases": [],
+      "category": "super"
+    },
+    {
+      "name": "Cloudboom Max",
+      "aliases": [],
+      "category": "plated"
+    },
+    {
+      "name": "Cloudmonster Hyper",
+      "aliases": [],
+      "category": "trainer"
+    },
+    {
+      "name": "Cloudmonster 3 Hyper",
+      "aliases": [
+        "Cloudmonster Hyper 3"
+      ],
+      "category": "trainer"
+    },
+    {
+      "name": "Cloudboom Zone",
+      "aliases": [],
+      "category": "plated"
+    },
+    {
+      "name": "Cloudeclipse",
+      "aliases": [
+        "Cloud Eclipse"
+      ],
+      "category": "trainer"
+    }
   ],
   "Puma": [
-    {"name": "Fast-R Nitro Elite 2", "aliases": ["FastR Nitro Elite 2", "Fast-R 2"], "category": "super"},
-    {"name": "Fast-R Nitro Elite 3", "aliases": ["FastR Nitro Elite 3", "Fast-R 3"], "category": "super"},
-    {"name": "Deviate Nitro Elite 3", "aliases": ["DNE 3"], "category": "super"},
-    {"name": "Deviate Nitro 3", "aliases": [], "category": "plated"},
-    {"name": "Velocity Nitro 3", "aliases": [], "category": "trainer"}
+    {
+      "name": "Fast-R Nitro Elite 2",
+      "aliases": [
+        "FastR Nitro Elite 2",
+        "Fast-R 2"
+      ],
+      "category": "super"
+    },
+    {
+      "name": "Fast-R Nitro Elite 3",
+      "aliases": [
+        "FastR Nitro Elite 3",
+        "Fast-R 3"
+      ],
+      "category": "super"
+    },
+    {
+      "name": "Deviate Nitro Elite 3",
+      "aliases": [
+        "DNE 3"
+      ],
+      "category": "super"
+    },
+    {
+      "name": "Deviate Nitro 3",
+      "aliases": [],
+      "category": "plated"
+    },
+    {
+      "name": "Velocity Nitro 3",
+      "aliases": [],
+      "category": "trainer"
+    }
   ],
   "Mizuno": [
-    {"name": "Wave Rebellion Pro 2", "aliases": ["Rebellion Pro 2"], "category": "super"},
-    {"name": "Wave Rebellion Pro 3", "aliases": ["Rebellion Pro 3"], "category": "super"},
-    {"name": "Neo Vista", "aliases": [], "category": "trainer"}
+    {
+      "name": "Wave Rebellion Pro 2",
+      "aliases": [
+        "Rebellion Pro 2"
+      ],
+      "category": "super"
+    },
+    {
+      "name": "Wave Rebellion Pro 3",
+      "aliases": [
+        "Rebellion Pro 3"
+      ],
+      "category": "super"
+    },
+    {
+      "name": "Neo Vista",
+      "aliases": [],
+      "category": "trainer"
+    }
   ],
   "Skechers": [
-    {"name": "Aero Burst", "aliases": ["GOrun Aero Burst"], "category": "super"},
-    {"name": "Speed Freek", "aliases": ["GOrun Speed Freek"], "category": "super"},
-    {"name": "Razor 4", "aliases": ["GOrun Razor 4"], "category": "trainer"}
+    {
+      "name": "Aero Burst",
+      "aliases": [
+        "GOrun Aero Burst"
+      ],
+      "category": "super"
+    },
+    {
+      "name": "Speed Freek",
+      "aliases": [
+        "GOrun Speed Freek"
+      ],
+      "category": "super"
+    },
+    {
+      "name": "Razor 4",
+      "aliases": [
+        "GOrun Razor 4"
+      ],
+      "category": "trainer"
+    }
   ],
   "Altra": [
-    {"name": "Vanish Carbon 2", "aliases": [], "category": "plated"},
-    {"name": "Escalante 4", "aliases": [], "category": "trainer"}
+    {
+      "name": "Vanish Carbon 2",
+      "aliases": [],
+      "category": "plated"
+    },
+    {
+      "name": "Escalante 4",
+      "aliases": [],
+      "category": "trainer"
+    }
   ]
 }

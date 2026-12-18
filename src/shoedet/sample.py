@@ -141,11 +141,19 @@ def main(argv: list[str] | None = None) -> None:
                    help="name=start-end in video time (h:mm:ss, m:ss or seconds); repeatable")
     p.add_argument("--video-start-clock", help="clock time at 0:00 of the video (for clock-time windows)")
     p.add_argument("--fps", type=float, default=None, help="frames per second to keep (default 0.25 = one per 4 s)")
+    p.add_argument("--count", type=int, help="instead of windows: N frames spread evenly over the whole video")
     a = p.parse_args(argv)
 
-    if bool(a.windows) == bool(a.window):
-        p.error("give either --windows FILE or one or more --window name=start-end")
-    if a.windows:
+    if sum(map(bool, (a.windows, a.window, a.count))) != 1:
+        p.error("give one of: --windows FILE, --window name=start-end (repeatable), or --count N")
+    start_clock = None
+    if a.count:
+        if a.count < 2:
+            p.error("--count needs at least 2")
+        end = max(video_duration(a.video) - 0.1, 0.1)  # stay clear of the last, often unreadable, frame
+        windows = [Window("all", 0.0, end)]
+        fps = (a.count - 1) / end * (1 + 1e-6)
+    elif a.windows:
         cfg = json.loads(Path(a.windows).read_text())
         time_base = cfg.get("time_base", "video")
         start_clock = a.video_start_clock or cfg.get("video_start_clock")
@@ -157,6 +165,8 @@ def main(argv: list[str] | None = None) -> None:
         fps = a.fps or 0.25
     offset = parse_time(start_clock) if start_clock else None
     rows = sample_windows(a.video, a.out_dir, windows, fps, offset)
+    if a.count and len(rows) != a.count:
+        print(f"note: got {len(rows)} frames, not {a.count} (rounding at the clip's ends)")
     per = {w.name: sum(r["window"] == w.name for r in rows) for w in windows}
     print(f"saved {len(rows)} frames to {a.out_dir}: " + ", ".join(f"{k} {v}" for k, v in per.items()))
 

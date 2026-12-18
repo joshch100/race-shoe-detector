@@ -63,7 +63,7 @@ cd shoe-detector
 python3 -m venv .venv && source .venv/bin/activate   # Python 3.10 or newer
 pip install -r requirements.txt
 pip install -e .
-pytest -q                                            # 67 tests, synthetic data only
+pytest -q                                            # 69 tests, synthetic data only
 ```
 
 Intel Macs: recent OpenCV has no prebuilt wheel there, and pip will try to compile it
@@ -117,7 +117,8 @@ Gemini (paid; they only run with `--allow-paid`), and `.[yolo-bench]` for
 Ultralytics YOLO, which is AGPL-3.0 and used as a benchmark reference only.
 See [docs/BENCHMARK.md](docs/BENCHMARK.md) for the test-set rules and metrics,
 [docs/LABELING.md](docs/LABELING.md) for the CIM labeling plan, and
-[docs/DECISIONS.md](docs/DECISIONS.md) for the rules we committed to before seeing results.
+[docs/DECISIONS.md](docs/DECISIONS.md) for the rules we committed to before seeing results, and
+[docs/PILOT.md](docs/PILOT.md) for a dry run on your own phone clip (with an offline labeler, `tools/pilot_labeler.html`).
 
 ## Workflow
 

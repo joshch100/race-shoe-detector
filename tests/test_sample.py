@@ -91,3 +91,14 @@ def test_cim_config_is_valid():
     assert [w.name for w in ws] == ["w1_elite", "w2_sub3", "w3_peak", "w4_late"]
     assert all(w.end_s - w.start_s == 300 for w in ws)
     assert int(300 * cfg["fps"]) == 75  # 75 frames per window, 300 in all
+
+
+def test_cli_count_spreads_frames_over_the_video(clip, tmp_path):
+    out = tmp_path / "c"
+    main([str(clip), str(out), "--count", "5"])
+    rows = list(csv.DictReader(open(out / "manifest.csv")))
+    times = [float(r["video_s"]) for r in rows]
+    assert len(rows) == 5 and times[0] == 0.0 and times[-1] > 2.5
+    assert all(r["frame"].startswith("all/") for r in rows)
+    with pytest.raises(SystemExit):
+        main([str(clip), str(out), "--count", "5", "--window", "a=0-1"])

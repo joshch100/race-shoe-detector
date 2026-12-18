@@ -50,3 +50,14 @@ def test_frontier_prompt_uses_the_full_brand_list():
     from shoedet.adapters.frontier import DEFAULT_BRANDS
 
     assert DEFAULT_BRANDS.resolve() == (ROOT / "configs" / "brands.txt").resolve()
+
+
+def test_pilot_labeler_uses_the_same_brands_and_hotkeys():
+    html = (ROOT / "tools" / "pilot_labeler.html").read_text()
+    brands = re.search(r"const BRANDS = (\[.*?\]);", html).group(1)
+    keys = re.search(r"const KEYS = (\[.*?\]);", html).group(1)
+    import json
+
+    assert json.loads(brands) == BRANDS
+    root = ET.parse(ROOT / "labeling" / "brand_crops.xml").getroot()
+    assert json.loads(keys) == [c.get("hotkey") for c in root.find("Choices[@name='brand']")]
