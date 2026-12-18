@@ -35,3 +35,38 @@ def test_quality_and_binomial():
 def test_figures_build():
     for make in (eda.fig_finishers_per_minute, eda.fig_finish_times_by_gender):
         make(ROWS)
+
+
+def test_age_gender_medians_masks_small_groups():
+    from shoedet.eda import age_gender_medians
+
+    rows = [{"gender": "M", "age_group": "30-39", "gun_s": 3 * 3600 + i * 60} for i in range(11)]
+    rows += [{"gender": "F", "age_group": "30-39", "gun_s": 4 * 3600} for _ in range(5)]
+    r = next(x for x in age_gender_medians(rows) if x["age_group"] == "30-39")
+    assert r["M_n"] == "11" and r["M_median"] == "3:05"
+    assert r["F_n"] == "<10" and r["F_median"] == "" and r["gap_min"] == ""
+
+
+def test_catalog_table_and_photo_stats():
+    from shoedet.eda import catalog_table, photo_stats
+
+    cat = {"Nike": [{"name": "A", "category": "super", "looks": {}}, {"name": "B", "category": "trainer"}],
+           "On": [{"name": "C", "category": "plated"}]}
+    t = catalog_table(cat)
+    assert t[0] == {"brand": "Nike", "super": 1, "plated": 0, "trainer": 1, "total": 2, "researched": 1}
+    drafts = {"a.jpg": {"sec": 10, "boxes": [[0, 0, 40, 20, 0.6], [0, 0, 10, 8, 0.5], [0, 0, 99, 99, 0.1]]},
+              "b.jpg": {"sec": 12, "boxes": []}}
+    s = photo_stats(drafts)
+    assert s["photos_with_no_shoe_found"] == 1 and s["shoes_found"] == 2 and s["under_12px"] == 1
+
+
+def test_credits_summary(tmp_path):
+    from shoedet.eda import credits_summary
+
+    p = tmp_path / "credits.csv"
+    p.write_text("file,source_url,author,license,confident\n"
+                 "a.jpg,https://x/File:Berlin_Marathon_2019_img1234.jpg,Ann,by-sa,no\n"
+                 "b.jpg,https://x/File:Race.jpg,,cc0,yes\n")
+    s = credits_summary(p)
+    assert s["decades"] == {"2010s": 1, "no year": 1} and s["licenses"] == {"by-sa": 1, "cc0": 1}
+    assert s["named_model"] == 1 and s["missing_author"] == 1

@@ -5,7 +5,9 @@
 Reads the results.csv written by shoedet.results. Needs matplotlib
 (pip install -e ".[charts]"). Every table and chart here is a count or share;
 groups under MIN_SHOWN runners are shown as "<10", never as an exact count.
-Used by notebooks/02_cim_results_eda.ipynb.
+Used by notebooks/02_cim_results_eda.ipynb; the catalog and photo sections
+(catalog_table, fig_catalog, photo_stats, fig_shoe_sizes) by
+notebooks/03_catalog_and_photos_eda.ipynb.
 """
 
 from __future__ import annotations
@@ -34,6 +36,9 @@ AGES = ["under 20", "20-29", "30-39", "40-49", "50-59", "60-69", "70+"]
 
 # Validated default palette (dataviz skill): categorical slots 1-2, text inks, light surface.
 BLUE, ORANGE = "#257de0", "#f47230"
+# super > plated > trainer is an order (how race-focused), so one hue, dark to light
+CATEGORY_COLORS = {"super": "#0b4a99", "plated": "#257de0", "trainer": "#a9cdf5"}
+IGNORE_SIDE = 12  # testset.py: boxes with a shorter side are ignored in scoring
 INK, INK2, GRID, BAND = "#191919", "#666666", "#e6e6e6", "#f0f0f0"
 
 
@@ -185,6 +190,66 @@ def otq_stats(rows: list[dict]) -> list[dict]:
     return out
 
 
+def hm(seconds: float) -> str:
+    return f"{int(seconds // 3600)}:{int(seconds % 3600 // 60):02d}"
+
+
+def age_gender_medians(rows: list[dict]) -> list[dict]:
+    """Median gun time per age group for men and women; groups under MIN_SHOWN masked."""
+    out = []
+    for age in AGES:
+        row, meds = {"age_group": age}, {}
+        for g in ("M", "F"):
+            t = [r["gun_s"] for r in rows if r["gender"] == g and r["age_group"] == age]
+            row[f"{g}_n"] = shown(len(t))
+            if len(t) >= MIN_SHOWN:
+                meds[g] = st.median(t)
+            row[f"{g}_median"] = hm(meds[g]) if g in meds else ""
+        row["gap_min"] = f"{(meds['F'] - meds['M']) / 60:+.0f}" if len(meds) == 2 else ""
+        out.append(row)
+    return out
+
+
+def catalog_table(catalog: dict) -> list[dict]:
+    """Models per brand by category, with how many have researched features."""
+    out = []
+    for brand, models in catalog.items():
+        c = Counter(m["category"] for m in models)
+        out.append({"brand": brand, **{k: c.get(k, 0) for k in CATEGORY_COLORS}, "total": len(models),
+                    "researched": sum("looks" in m for m in models)})
+    return sorted(out, key=lambda r: (-r["total"], r["brand"]))
+
+
+def credits_summary(path: str | Path) -> dict:
+    """License mix and photo decade (from a year in the file name, 1990 to 2029) of a credits.csv."""
+    import re
+
+    rows = list(csv.DictReader(open(path, newline="", encoding="utf-8-sig")))
+    decades = Counter()
+    for r in rows:
+        years = [int(y) for y in re.findall(r"(?<!\d)(?:199\d|20[0-2]\d)(?!\d)", r["source_url"])]
+        decades[f"{years[0] // 10 * 10}s" if years else "no year"] += 1
+    return {"photos": len(rows), "licenses": dict(Counter(r["license"] for r in rows).most_common()),
+            "decades": dict(sorted(decades.items())), "named_model": sum(r.get("confident") == "yes" for r in rows),
+            "missing_author": sum(not r["author"].strip() for r in rows)}
+
+
+def _sides(drafts: dict, min_score: float) -> list[float]:
+    return [min(b[2] - b[0], b[3] - b[1]) for d in drafts.values() for b in d["boxes"] if b[4] >= min_score]
+
+
+def photo_stats(drafts: dict, min_score: float = 0.3) -> dict:
+    """Unreviewed detector drafts per photo -> how many photos show shoes, and how big shoes are."""
+    sides = _sides(drafts, min_score)
+    per = [sum(b[4] >= min_score for b in d["boxes"]) for d in drafts.values()]
+    q = st.quantiles(sides, n=4) if len(sides) >= 4 else [0, 0, 0]
+    return {"photos": len(drafts), "photos_with_no_shoe_found": sum(n == 0 for n in per), "shoes_found": len(sides),
+            "median_shoes_per_photo": st.median(per) if per else 0,
+            "short_side_px_p25": round(q[0]), "short_side_px_median": round(q[1]), "short_side_px_p75": round(q[2]),
+            f"under_{IGNORE_SIDE}px": sum(x < IGNORE_SIDE for x in sides),
+            "median_seconds_per_photo": st.median(d["sec"] for d in drafts.values()) if drafts else 0}
+
+
 # --- charts ---------------------------------------------------------------------------
 
 def _shade_windows(ax, top: float) -> None:
@@ -321,12 +386,75 @@ def fig_otq_margin(rows: list[dict]):
     return fig
 
 
+def fig_age_gender(rows: list[dict]):
+    plt = _plt()
+    fig, ax = plt.subplots(figsize=(10, 3.6))
+    med = age_gender_medians(rows)
+    for g, color, label in [("M", BLUE, "men"), ("F", ORANGE, "women")]:
+        pts = [(i, sec(r[f"{g}_median"] + ":00") / 3600) for i, r in enumerate(med) if r[f"{g}_median"]]
+        ax.plot([p[0] for p in pts], [p[1] for p in pts], color=color, linewidth=2, marker="o", markersize=8,
+                markeredgecolor="white", markeredgewidth=2, zorder=3)
+        ax.text(pts[0][0] - 0.15, pts[0][1], label, color=INK, fontsize=9, va="center", ha="right")
+    ax.set_xticks(range(len(AGES)))
+    ax.set_xticklabels([f"{r['age_group']}\n{r['M_n']} M / {r['F_n']} F" for r in med], fontsize=8)
+    lo, hi = ax.get_ylim()
+    ticks = [h / 4 for h in range(int(lo * 4), int(hi * 4) + 2)]
+    ax.set_yticks(ticks)
+    ax.set_yticklabels([hm(t * 3600) for t in ticks])
+    ax.set_xlim(-0.9, len(AGES) - 0.6)
+    _style(ax, "Median gun time")
+    ax.set_title("Median finish time by age group (groups under 10 runners not drawn)", loc="left", color=INK, fontsize=11)
+    return fig
+
+
+def fig_catalog(catalog: dict):
+    plt = _plt()
+    table = catalog_table(catalog)[::-1]
+    fig, ax = plt.subplots(figsize=(8, 0.32 * len(table) + 1.2))
+    left = [0] * len(table)
+    for cat, color in CATEGORY_COLORS.items():
+        vals = [r[cat] for r in table]
+        ax.barh(range(len(table)), vals, left=left, color=color, edgecolor="white", linewidth=2, height=0.7, label=cat)
+        left = [a + b for a, b in zip(left, vals)]
+    for i, r in enumerate(table):
+        ax.text(left[i] + 0.15, i, str(r["total"]), va="center", fontsize=8, color=INK2)
+    ax.set_yticks(range(len(table)))
+    ax.set_yticklabels([r["brand"] for r in table])
+    ax.grid(axis="x", color=GRID, linewidth=0.8)
+    ax.set_axisbelow(True)
+    ax.set_xlabel("Models in the catalog")
+    ax.legend(frameon=False, loc="lower right", ncol=3)
+    ax.set_title("Catalog models by brand and category", loc="left", color=INK, fontsize=11)
+    return fig
+
+
+def fig_shoe_sizes(drafts: dict, min_score: float = 0.3):
+    plt = _plt()
+    sides = _sides(drafts, min_score)
+    fig, ax = plt.subplots(figsize=(9, 3.2))
+    edges = [2 ** (k / 4) for k in range(12, 37)]  # 8 px to 512 px, quarter-octave bins
+    ax.hist(sides, bins=edges, color=BLUE, edgecolor="white", linewidth=1)
+    ax.set_xscale("log")
+    ticks = [8, 16, 32, 64, 128, 256, 512]
+    ax.set_xticks(ticks)
+    ax.set_xticklabels([str(t) for t in ticks])
+    ax.minorticks_off()
+    ax.axvline(IGNORE_SIDE, color=INK2, linewidth=0.8, linestyle=(0, (2, 3)))
+    ax.text(IGNORE_SIDE * 1.04, ax.get_ylim()[1] * 0.92, "ignored when scoring", fontsize=8, color=INK2)
+    ax.set_xlabel("Shorter side of the shoe box, pixels (log scale)")
+    _style(ax, "Shoes")
+    ax.set_title(f"Shoe size in {len(drafts)} race photos (unreviewed detector drafts, score {min_score} or higher)",
+                 loc="left", color=INK, fontsize=11)
+    return fig
+
+
 FIGURES = {
     "finishers_per_minute": fig_finishers_per_minute,
     "finish_time_uniqueness": fig_uniqueness,
     "finish_times_by_gender": fig_finish_times_by_gender,
     "bq_margin": fig_bq_margin,
     "otq_margin": fig_otq_margin,
+    "age_gender_medians": fig_age_gender,
 }
 
 
