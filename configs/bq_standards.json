@@ -1,0 +1,7 @@
+{
+  "_note": "Boston Marathon qualifying standards (net time), as introduced for the 2026 race; written from memory, check against baa.org before quoting. Women's standards are 30 minutes slower; the B.A.A. lists non-binary standards equal to the women's. Age is age on Boston race day; we only have age on CIM race day, so a few runners near a birthday land in the wrong group.",
+  "men": [[18, 34, "2:55:00"], [35, 39, "3:00:00"], [40, 44, "3:05:00"], [45, 49, "3:15:00"], [50, 54, "3:20:00"],
+          [55, 59, "3:30:00"], [60, 64, "3:50:00"], [65, 69, "4:05:00"], [70, 74, "4:20:00"], [75, 79, "4:35:00"], [80, 200, "4:50:00"]],
+  "women_offset_s": 1800,
+  "non_binary_as": "women"
+}
