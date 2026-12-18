@@ -68,7 +68,12 @@ class GroundingDinoFinder:
         r = self.processor.post_process_grounded_object_detection(
             outputs, inputs.input_ids, threshold=self.box_threshold, text_threshold=self.text_threshold,
             target_sizes=[pil.size[::-1]])[0]
-        return [Box(*map(float, b), label="shoe", score=float(s)) for b, s in zip(r["boxes"], r["scores"])]
+        # With a prompt like "person. running shoe." each box says which phrase it matched.
+        names = r.get("text_labels", r.get("labels"))
+        if names is None or not all(isinstance(t, str) for t in names):
+            names = ["shoe"] * len(r["boxes"])
+        return [Box(*map(float, b), label="person" if "person" in t else "shoe", score=float(s))
+                for b, s, t in zip(r["boxes"], r["scores"], names)]
 
 
 class Owlv2Finder:

@@ -46,6 +46,34 @@ frame ──► 1. find shoes ──► 2. crop (pad 15%) ──► 3. brand ─
 Answering "unsure" is a feature: a wrong model name hurts the report more than
 a missing one. Every namer reports coverage (share it named) alongside accuracy.
 
+## Agentic labeling harness (`shoedet.agent_label`)
+
+A hierarchical labeler that drafts labels faster than a person can, so a person
+only checks them. Each level waits on the one before it:
+
+1. **Runner**: Grounding DINO finds people and shoes (local, free); each shoe goes
+   to the runner whose lower body holds it.
+2. **Bib**: read only if every digit is legible. A bib links the runner to the
+   results exactly, which time alone can't do in the busy windows.
+3. **Brand** from logos only, then **category**, then a **model** from that
+   brand's catalog entries, or "unsure". One Claude call per runner, with the
+   runner crop, a zoomed crop of each shoe, and the catalog in a cached prompt.
+4. **Verify across frames**: answers with the same bib are pooled (several video
+   frames, or several photos of one runner); a brand or model needs 60% of the
+   confidence weight.
+5. **Verify against outside knowledge**: the catalog, researched with sources,
+   is the second check. A model outside it is flagged "check online" for now;
+   an automated web search is a later step.
+
+Anything unsure, split, outside the catalog or without a bib is flagged for
+review. The agent's answers are **drafts, never ground truth**: the test set
+stays human-checked, and the drafts given to the labeler hide the agent's
+answers by default so the person checking isn't anchored. That makes the
+interesting comparison possible: how close does agentic labeling get to a person?
+
+Paid calls need `--allow-paid` and stop at `--max-runners`; `--dry-run` finds
+runners and estimates the cost for free.
+
 ## What to label first
 
 In order, and why:
