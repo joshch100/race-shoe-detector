@@ -2,6 +2,7 @@
 # Needs Colab/Kaggle (CUDA) or an Apple silicon Mac: torch>=2.3 has no Intel macOS wheels.
 # All Apache 2.0 (checked Dec 17, 2026); see README "Licenses".
 torch>=2.3            # CUDA on Colab/Kaggle, MPS on Apple silicon
-transformers>=4.45    # Grounding DINO for draft boxes
+transformers>=4.45    # Grounding DINO for draft boxes, OWLv2
+scipy                 # OWLv2's image processor
 rfdetr>=1.2           # RF-DETR detector (use Nano to Large sizes; XL and up use a different license)
 label-studio>=1.12    # labeling UI, runs locally at http://localhost:8080

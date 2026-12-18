@@ -79,8 +79,14 @@ pip install -r requirements-ml.txt
 
 This does not install on Intel Macs: PyTorch 2.3 and newer ship no Intel macOS
 wheels (2.2.2 is the last). Apple silicon Macs run it through the MPS backend.
-On Intel, run `prelabel` and `detect` on Colab or Kaggle, and copy the checkpoint
-back into `weights/`. Label Studio doesn't need PyTorch, so on Intel install it on
+On Intel, the zero-shot detectors (Grounding DINO, OWLv2) still run on the CPU
+with pinned versions, about 8 to 10 s per frame:
+
+```bash
+pip install --only-binary :all: -r requirements-intel-mac.txt
+```
+
+Train RF-DETR on Colab or Kaggle, and copy the checkpoint back into `weights/`. Label Studio doesn't need PyTorch, so on Intel install it on
 its own with `pip install label-studio` and run it locally.
 
 ## Detect shoes in a photo or video

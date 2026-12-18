@@ -1,0 +1,12 @@
+# Zero-shot detectors (Grounding DINO, OWLv2) on an Intel Mac, CPU only. Checked Dec 18, 2026.
+# torch 2.2.2 is the last Intel macOS build; it needs numpy 1.x, and transformers 5
+# needs torch >= 2.6, hence the pins. Install with:
+#   pip install --only-binary :all: -r requirements-intel-mac.txt
+# Weights download on first use: Grounding DINO tiny 689 MB, OWLv2 base 620 MB (both Apache 2.0).
+# About 8 to 10 s per 1280 px frame on CPU. RF-DETR training still needs Colab/Kaggle or Apple silicon.
+torch==2.2.2
+transformers>=4.45,<5
+numpy<2
+opencv-python-headless<4.11   # last builds for numpy 1.x
+scipy<1.16                    # OWLv2's image processor needs it
+contourpy<1.4                 # matplotlib helper that works with numpy 1.x
